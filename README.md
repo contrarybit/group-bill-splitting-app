@@ -1,56 +1,43 @@
-# Welcome to your Expo app 👋
+# Chia Tiền
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ứng dụng chia bill dùng thử trên iPhone, Android và web. Dữ liệu được lưu cục bộ trên thiết bị/trình duyệt; không đồng bộ lên máy chủ. Chỉ dùng dữ liệu giả khi thử nghiệm, không nhập STK hoặc thông tin ngân hàng thật.
 
-## Get started
+## Chạy web trong môi trường phát triển
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Yêu cầu Node.js và npm:
 
 ```bash
-npm run reset-project
+npm ci
+npx expo start --web
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Mở URL được Expo CLI in ra. Trình duyệt web dùng `localStorage` để lưu thành viên, cài đặt, bill nháp và lịch sử trên thiết bị hiện tại.
 
-### Other setup steps
+## Build và xem bản web cục bộ
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm run build:web
+npx serve dist
+```
 
-## Learn more
+Mở URL mà `serve` in ra. Export cục bộ dùng đường dẫn gốc nên tài nguyên tải được trực tiếp từ `dist`. Để kiểm tra tải lại các URL con bằng server fallback SPA:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx serve dist --single
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Cài lên iPhone
 
-## Join the community
+1. Mở đường dẫn HTTPS của bản deploy bằng **Safari** trên iPhone.
+2. Chạm **Chia sẻ** → **Thêm vào Màn hình chính** → **Thêm**.
+3. Mở biểu tượng **Chia Tiền** từ Màn hình chính. Nút chia sẻ dùng share sheet nếu Safari hỗ trợ; nếu không, nội dung bill được copy để dán.
 
-Join our community of developers creating universal apps.
+Để triển khai GitHub Pages, bật **Settings → Pages → Build and deployment → GitHub Actions**. Workflow tự dùng `/<tên-repository>` làm `EXPO_PUBLIC_BASE_URL`; hiện repo được cấu hình `/bill-splitter-app` trong `app.json`. Bản local cố ý export ở `/` để `npx serve dist` hoạt động bình thường. Workflow cũng thêm `404.html` để các route client-side tải lại được trên Pages.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Kiểm thử
+
+```bash
+npm run typecheck
+npm run lint
+npm test -- --runInBand
+```

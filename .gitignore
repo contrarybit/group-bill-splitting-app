@@ -41,3 +41,15 @@ example
 # generated native folders
 /ios
 /android
+
+# env
+.env
+.env.*
+
+# build artifacts
+*.apk
+*.aab
+*.ipa
+
+# coverage
+coverage/
