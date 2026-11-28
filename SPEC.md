@@ -1,4 +1,4 @@
-# SPEC.md — Ứng dụng "Chia Bill" (tạm đặt tên)
+# SPEC.md — Ứng dụng "Chia Tiền"
 
 ## 1. Tổng quan
 App di động Android + iOS giúp nhóm bạn chia tiền ăn uống, offline hoàn toàn.
@@ -355,9 +355,9 @@ Giảm 10%, phí phục vụ 5%, VAT 8%, `before_tax`, làm tròn 1.000 `nearest
 ### 5.7 Mẫu văn bản
 **Copy từng người:**
 ```
-💸 Chuyển khoản cho NGUYEN VAN A
+💸 Chuyển khoản cho TEST USER
 Ngân hàng: Vietcombank
-STK: 0123456789
+STK: TEST-ACCOUNT (dữ liệu giả)
 Số tiền: 163.000đ
 Nội dung: Chia bill Lau Hai San 28/11
 ```
@@ -369,7 +369,7 @@ Tổng: 459.270đ • Người trả: A
 B: 163.000đ
 C: 163.000đ
 ─────────────
-Chuyển khoản: Vietcombank • 0123456789 • NGUYEN VAN A
+Chuyển khoản: Vietcombank • TEST-ACCOUNT • TEST USER (dữ liệu giả)
 (Làm tròn nghìn: thu 326.000đ, thiếu 592đ — A chịu)
 ```
 

@@ -70,8 +70,8 @@ describe('SummaryView', () => {
           A: {
             bankCode: 'VCB',
             bankName: 'Vietcombank',
-            accountNumber: '0123456789',
-            accountName: 'NGUYEN VAN A',
+            accountNumber: 'TEST-ACCOUNT',
+            accountName: 'TEST USER',
           },
         }}
       />,

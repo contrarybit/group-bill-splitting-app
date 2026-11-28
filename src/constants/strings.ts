@@ -1,5 +1,5 @@
 export const STRINGS = {
-  appName: 'Chia Bill',
+  appName: 'Chia Tiền',
   tabs: {
     home: 'Trang chủ',
     members: 'Thành viên',
@@ -25,7 +25,7 @@ export const STRINGS = {
     moneyPlaceholder: 'Nhập số tiền',
   },
   home: {
-    title: 'Chia Bill',
+    title: 'Chia Tiền',
     subtitle: 'Sẵn sàng chia tiền cùng nhóm bạn.',
     newBillCta: 'Tạo bill mới',
     continueDraft: 'Tiếp tục bill đang dở',

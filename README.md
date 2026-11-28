@@ -2,6 +2,8 @@
 
 Ứng dụng chia bill dùng thử trên iPhone, Android và web. Dữ liệu được lưu cục bộ trên thiết bị/trình duyệt; không đồng bộ lên máy chủ. Chỉ dùng dữ liệu giả khi thử nghiệm, không nhập STK hoặc thông tin ngân hàng thật.
 
+Store cục bộ sử dụng tiền tố `@chiabill/` cho thành viên, cài đặt, bill nháp và lịch sử.
+
 ## Chạy web trong môi trường phát triển
 
 Yêu cầu Node.js và npm:

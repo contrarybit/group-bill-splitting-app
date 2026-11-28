@@ -29,8 +29,8 @@ const bill: Bill = {
 const bank = {
   bankCode: 'VCB',
   bankName: 'Vietcombank',
-  accountNumber: '0123456789',
-  accountName: 'NGUYEN VAN A',
+  accountNumber: 'TEST-ACCOUNT',
+  accountName: 'TEST USER',
 };
 
 describe('SPEC 5.7 text templates', () => {
@@ -42,7 +42,7 @@ describe('SPEC 5.7 text templates', () => {
       buildTransferText({
         billTitle: bill.title,
         createdAt: bill.createdAt,
-        recipientName: 'NGUYEN VAN A',
+        recipientName: 'TEST USER',
         bank,
         amount: 163_000,
       }),

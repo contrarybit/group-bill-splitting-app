@@ -7,14 +7,14 @@ Tổng: 459.270đ • Người trả: A
 B: 163.000đ
 C: 163.000đ
 ─────────────
-Chuyển khoản: Vietcombank • 0123456789 • NGUYEN VAN A
+Chuyển khoản: Vietcombank • TEST-ACCOUNT • TEST USER
 (Làm tròn nghìn: thu 326.000đ, thiếu 592đ — A chịu)"
 `;
 
 exports[`SPEC 5.7 text templates builds the exact individual transfer template 1`] = `
-"💸 Chuyển khoản cho NGUYEN VAN A
+"💸 Chuyển khoản cho TEST USER
 Ngân hàng: Vietcombank
-STK: 0123456789
+STK: TEST-ACCOUNT
 Số tiền: 163.000đ
 Nội dung: Chia bill Lau Hai San 28/11"
 `;
