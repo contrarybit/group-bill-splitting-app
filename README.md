@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Chia Tiền
 
 Ứng dụng chia bill dùng thử trên iPhone, Android và web. Dữ liệu được lưu cục bộ trên thiết bị/trình duyệt; không đồng bộ lên máy chủ. Chỉ dùng dữ liệu giả khi thử nghiệm, không nhập STK hoặc thông tin ngân hàng thật.
@@ -43,3 +44,7 @@ npm run typecheck
 npm run lint
 npm test -- --runInBand
 ```
+=======
+# group-bill-splitting-app
+Bill-splitting app for friend groups (Vietnamese UI): itemized split, VAT/service charge, settle-up. Expo + React Native.
+>>>>>>> 3858ddd76e032ca708030a2c0e160e4fc0e06639
