@@ -3,6 +3,7 @@ import { History, Trash2 } from 'lucide-react-native';
 import { FlatList, Pressable, Text, View, useColorScheme } from 'react-native';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Screen } from '@/components/ui/Screen';
+import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Snackbar } from '@/components/ui/Snackbar';
 import { STRINGS } from '@/constants/strings';
 import { formatVnd } from '@/lib/money/format';
@@ -47,9 +48,12 @@ export default function HistoryScreen() {
         />
       }
     >
-      <Text className="px-4 pb-3 pt-4 text-2xl font-bold text-ink dark:text-ink-dark">
-        {STRINGS.history.title}
-      </Text>
+      <ScreenHeader
+        title={STRINGS.history.title}
+        hint={STRINGS.history.hint}
+        helpScreen="history"
+        className="px-4 pt-4"
+      />
       <FlatList
         data={bills}
         keyExtractor={(bill) => bill.id}

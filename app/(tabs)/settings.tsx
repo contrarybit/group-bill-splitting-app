@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { ScrollView, Switch, Text, TextInput, View } from 'react-native';
+import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
+import { OnboardingSheet } from '@/components/ui/OnboardingSheet';
 import { Screen } from '@/components/ui/Screen';
+import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { STRINGS } from '@/constants/strings';
 import { useHaptics } from '@/hooks/useHaptics';
 import { formatBp } from '@/lib/money/format';
@@ -18,6 +21,7 @@ function bpToInput(bp: number): string {
 }
 
 export default function SettingsScreen() {
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const haptics = useHaptics();
   const members = useMembersStore((s) => s.members);
 
@@ -26,6 +30,7 @@ export default function SettingsScreen() {
   const defaultVatBp = useSettingsStore((s) => s.defaultVatBp);
   const defaultServiceBp = useSettingsStore((s) => s.defaultServiceBp);
   const defaultAllAssignees = useSettingsStore((s) => s.defaultAllAssignees);
+  const setHasSeenOnboarding = useSettingsStore((s) => s.setHasSeenOnboarding);
 
   const setDefaultPayerId = useSettingsStore((s) => s.setDefaultPayerId);
   const setRounding = useSettingsStore((s) => s.setRounding);
@@ -66,9 +71,12 @@ export default function SettingsScreen() {
 
   return (
     <Screen contentClassName="px-4 pb-8 pt-4">
-      <Text className="mb-6 text-2xl font-bold text-ink dark:text-ink-dark">
-        {STRINGS.settings.title}
-      </Text>
+      <ScreenHeader
+        title={STRINGS.settings.title}
+        hint={STRINGS.settings.hint}
+        helpScreen="settings"
+        className="-mx-4 px-4"
+      />
 
       {/* Default Payer */}
       <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
@@ -229,6 +237,19 @@ export default function SettingsScreen() {
           />
         </View>
       </View>
+      <Button
+        label={STRINGS.settings.replayOnboarding}
+        variant="secondary"
+        onPress={() => setShowOnboarding(true)}
+        className="mt-4"
+      />
+      <OnboardingSheet
+        visible={showOnboarding}
+        onComplete={() => {
+          setHasSeenOnboarding(true);
+          setShowOnboarding(false);
+        }}
+      />
     </Screen>
   );
 }

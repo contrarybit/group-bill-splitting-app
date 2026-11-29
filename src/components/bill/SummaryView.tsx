@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as Clipboard from 'expo-clipboard';
-import { ArrowLeft, Copy, Share2 } from 'lucide-react-native';
+import { Copy, Share2 } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { Platform, Share, Text, View } from 'react-native';
 import { SummaryVarianceCard } from '@/components/bill/SummaryVarianceCard';
@@ -10,7 +10,9 @@ import { SummaryWarnings } from '@/components/bill/SummaryWarnings';
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { Snackbar } from '@/components/ui/Snackbar';
+import { BillStepHeader } from '@/components/bill/BillStepHeader';
 import { STRINGS } from '@/constants/strings';
+import type { HelpScreen } from '@/constants/help';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useUndo } from '@/hooks/useUndo';
 import { buildShareText, buildGroupTransferText } from '@/lib/share/buildShareText';
@@ -24,9 +26,19 @@ interface SummaryViewProps {
   members: Record<string, { name: string }>;
   payerBanks?: Record<string, BankAccount>;
   onSave?: () => void;
+  helpScreen?: HelpScreen;
+  headerHint?: string;
 }
 
-export function SummaryView({ bill, result, members, payerBanks = {}, onSave }: SummaryViewProps) {
+export function SummaryView({
+  bill,
+  result,
+  members,
+  payerBanks = {},
+  onSave,
+  helpScreen = 'summary',
+  headerHint = STRINGS.bill.hintSummary,
+}: SummaryViewProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const snackbar = useUndo();
@@ -158,17 +170,15 @@ export function SummaryView({ bill, result, members, payerBanks = {}, onSave }: 
         </View>
       }
     >
-      <Button
-        label={STRINGS.bill.back}
-        variant="ghost"
-        onPress={() => router.back()}
-        className="self-start px-2"
-        icon={<ArrowLeft size={18} color="#059669" />}
+      <BillStepHeader
+        title={STRINGS.summary.title}
+        hint={headerHint}
+        currentStep={5}
+        totalSteps={5}
+        stepName={STRINGS.bill.stepNames.summary}
+        helpScreen={helpScreen}
       />
-      <View className="gap-1 pt-2">
-        <Text className="text-2xl font-bold text-ink dark:text-ink-dark">
-          {STRINGS.summary.title}
-        </Text>
+      <View className="gap-1">
         <Text className="text-base text-ink-muted dark:text-ink-dark-muted">{bill.title}</Text>
       </View>
 

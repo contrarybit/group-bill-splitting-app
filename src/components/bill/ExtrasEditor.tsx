@@ -32,14 +32,14 @@ export function ExtrasEditor() {
   const bill = useDraftBillStore((state) => state.bill);
   const updateDraft = useDraftBillStore((state) => state.updateDraft);
   const setStep = useDraftBillStore((state) => state.setStep);
-  const [vatText, setVatText] = useState(() => String(bill?.extras.vatBp ? bill.extras.vatBp / 100 : ''));
+  const [vatText, setVatText] = useState(() =>
+    String(bill?.extras.vatBp ? bill.extras.vatBp / 100 : ''),
+  );
   const [serviceText, setServiceText] = useState(() =>
     String(bill?.extras.serviceBp ? bill.extras.serviceBp / 100 : ''),
   );
   const [discountText, setDiscountText] = useState(() =>
-    bill?.extras.discount.type === 'percent'
-      ? String(bill.extras.discount.bp / 100)
-      : '',
+    bill?.extras.discount.type === 'percent' ? String(bill.extras.discount.bp / 100) : '',
   );
   const [discountAmountText, setDiscountAmountText] = useState(() =>
     bill?.extras.discount.type === 'amount' ? String(bill.extras.discount.amount) : '',
@@ -117,11 +117,18 @@ export function ExtrasEditor() {
         <View className="gap-2">
           {error ? <Text className="text-sm text-red-600 dark:text-red-400">{error}</Text> : null}
           <SplitPreview />
-          <Button label={STRINGS.common.continue} onPress={continueToPayments} />
+          <Button label={STRINGS.bill.nextToPayments} onPress={continueToPayments} />
         </View>
       }
     >
-      <BillStepHeader title={STRINGS.bill.extrasTitle} step={STRINGS.bill.step(3, 4)} />
+      <BillStepHeader
+        title={STRINGS.bill.extrasTitle}
+        hint={STRINGS.bill.hintExtras}
+        currentStep={3}
+        totalSteps={5}
+        stepName={STRINGS.bill.stepNames.extras}
+        helpScreen="extras"
+      />
 
       <PercentRateSection
         label={STRINGS.bill.vatLabel}

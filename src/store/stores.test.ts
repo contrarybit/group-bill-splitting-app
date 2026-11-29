@@ -1,15 +1,6 @@
 import { toUpperNoAccent } from '@/lib/id';
-import {
-  migrateMembersState,
-  sortMembers,
-  useMembersStore,
-  validateMembersState,
-} from './members';
-import {
-  migrateSettingsState,
-  useSettingsStore,
-  validateSettingsState,
-} from './settings';
+import { migrateMembersState, sortMembers, useMembersStore, validateMembersState } from './members';
+import { migrateSettingsState, useSettingsStore, validateSettingsState } from './settings';
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn(async () => null),
@@ -82,6 +73,7 @@ describe('useSettingsStore', () => {
     useSettingsStore.getState().setDefaultVatBp(800);
     useSettingsStore.getState().setDefaultServiceBp(500);
     useSettingsStore.getState().setDefaultAllAssignees(false);
+    useSettingsStore.getState().setHasSeenOnboarding(true);
 
     const state = useSettingsStore.getState();
     expect(state.defaultPayerId).toBe('m1');
@@ -89,6 +81,7 @@ describe('useSettingsStore', () => {
     expect(state.defaultVatBp).toBe(800);
     expect(state.defaultServiceBp).toBe(500);
     expect(state.defaultAllAssignees).toBe(false);
+    expect(state.hasSeenOnboarding).toBe(true);
 
     expect(validateSettingsState('broken')).toEqual({
       defaultPayerId: undefined,
@@ -96,6 +89,7 @@ describe('useSettingsStore', () => {
       defaultVatBp: 0,
       defaultServiceBp: 0,
       defaultAllAssignees: true,
+      hasSeenOnboarding: false,
     });
 
     expect(
@@ -114,7 +108,13 @@ describe('useSettingsStore', () => {
       defaultVatBp: 0,
       defaultServiceBp: 500,
       defaultAllAssignees: false,
+      hasSeenOnboarding: false,
     });
+
+    expect(
+      migrateSettingsState({ defaultAllAssignees: true, hasSeenOnboarding: true }, 1)
+        .hasSeenOnboarding,
+    ).toBe(true);
   });
 });
 

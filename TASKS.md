@@ -81,6 +81,7 @@
 - [x] **P4-T4 Chia sẻ bill:** `buildShareText.ts` + nút "Chia sẻ bill" dùng `Share.share` (chọn Zalo/Messenger từ share sheet). Test snapshot cho 2 mẫu văn bản ở SPEC 5.7.
 - [x] **P4-T5 Lưu lịch sử:** nút "Lưu & Xong" → ghi `snapshot` vào `useHistoryStore` (giới hạn 50), xoá draft, cập nhật `lastUsedAt` của thành viên. Tab Lịch sử + `history/[id].tsx` xem lại bằng `SummaryView`; xoá có Hoàn tác.
 - [x] **P4-T6 Hoàn thiện UX:** haptics, empty state, dark mode, icon/splash, tên app tiếng Việt; kiểm tra trực quan font scale 130–150% còn chờ QA tay.
+- [x] **P4-T6b Điều hướng & hướng dẫn:** InfoButton/HelpSheet cho các màn yêu cầu, header bill có tiến trình/hướng dẫn/quay lại, CTA đáy theo ngữ cảnh, thẻ chọn tình huống + bill mẫu giả, onboarding 3 thẻ lưu trong settings và mở lại từ Cài đặt; cập nhật SPEC mục 5.
 - [ ] **P4-T7 QA ma trận:** checklist QA tay đã lập bên dưới; chưa chạy trên iPhone/Android thật hoặc simulator.
 - [ ] **P4-T8 Build thử nghiệm:** `eas.json` preview và app identifiers đã cấu hình; chưa tạo APK/IPA vì EAS CLI chưa đăng nhập.
 - [ ] **(Tuỳ chọn) P4-T9 Chia sẻ dạng ảnh:** `react-native-view-shot` + `expo-sharing`, chỉ làm khi T1–T8 hoàn tất và được duyệt.
@@ -104,6 +105,9 @@
 - [ ] iPhone SE: bàn phím, footer CTA, thẻ giao dịch và chữ lớn 130%/150%.
 - [ ] Android gesture navigation và 3-button navigation: footer không bị thanh hệ thống che.
 - [ ] Dark/light mode: tổng kết, chênh lệch, thẻ ngân hàng, Snackbar và tab Lịch sử.
+- [ ] HelpSheet: mở từ mọi header, bàn phím được ẩn, nút Đóng không bị vùng system bar che.
+- [ ] Onboarding: vuốt đủ 3 thẻ, Bỏ qua, mở lại từ Cài đặt; trạng thái giữ nguyên sau khi khởi động lại.
+- [ ] Bill mẫu: tạo 5 thành viên giả, vịt/gà/hoành thánh, thanh toán mẫu khớp tổng; không ghi đè draft.
 - [ ] SPEC 4.6: B 163.000đ, C 163.000đ, Thiếu 592đ, Chủ chi thực chịu 133.270đ.
 - [ ] Copy cá nhân/cả nhóm và share sheet: đối chiếu từng ký tự với SPEC 5.7.
 - [ ] Lưu bill, sửa/xoá thành viên rồi mở lại snapshot lịch sử; xoá bill và Hoàn tác.

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { BillStepHeader } from '@/components/bill/BillStepHeader';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
@@ -10,6 +10,7 @@ import { STRINGS } from '@/constants/strings';
 import { sortMembers, useMembersStore } from '@/store/members';
 import { useSettingsStore } from '@/store/settings';
 import { useDraftBillStore } from '@/store/draftBill';
+import { createSampleBill } from '@/lib/sampleBill';
 import type { BillMode } from '@/types';
 
 export default function NewBillScreen() {
@@ -20,6 +21,10 @@ export default function NewBillScreen() {
   const serviceBp = useSettingsStore((state) => state.defaultServiceBp);
   const startDraft = useDraftBillStore((state) => state.startDraft);
   const setStep = useDraftBillStore((state) => state.setStep);
+  const replaceDraft = useDraftBillStore((state) => state.replaceDraft);
+  const setPaymentMode = useDraftBillStore((state) => state.setPaymentMode);
+  const hasDraft = useDraftBillStore((state) => state.bill !== null);
+  const addMember = useMembersStore((state) => state.addMember);
   const [participantIds, setParticipantIds] = useState<string[]>([]);
   const [payerId, setPayerId] = useState<string | undefined>(
     () => members.find((member) => member.id === defaultPayerId)?.id ?? members[0]?.id,
@@ -29,9 +34,7 @@ export default function NewBillScreen() {
 
   const toggleParticipant = (memberId: string) => {
     setParticipantIds((current) =>
-      current.includes(memberId)
-        ? current.filter((id) => id !== memberId)
-        : [...current, memberId],
+      current.includes(memberId) ? current.filter((id) => id !== memberId) : [...current, memberId],
     );
     setError('');
   };
@@ -72,10 +75,49 @@ export default function NewBillScreen() {
     router.push(mode === 'equal' ? '/bill/equal' : '/bill/items');
   };
 
-  if (members.length === 0) {
-    return (
-      <Screen>
-        <BillStepHeader title={STRINGS.bill.newTitle} step={STRINGS.bill.step(1, 4)} />
+  const loadExample = () => {
+    const memberIds = STRINGS.bill.samplePeople.map((name) => {
+      const current = useMembersStore.getState().members.find((member) => member.name === name);
+      return current?.id ?? addMember(name).member.id;
+    });
+    const [first, second, third, fourth, fifth] = memberIds;
+    if (!first || !second || !third || !fourth || !fifth) return;
+    const sampleIds: [string, string, string, string, string] = [
+      first,
+      second,
+      third,
+      fourth,
+      fifth,
+    ];
+    replaceDraft(createSampleBill(sampleIds));
+    useDraftBillStore.getState().setPrimaryPayerId(sampleIds[0]);
+    setPaymentMode('multiple');
+    setStep('items');
+    router.replace('/bill/items');
+  };
+
+  return (
+    <Screen
+      footer={
+        <View className="gap-2">
+          {error ? <Text className="text-sm text-red-600 dark:text-red-400">{error}</Text> : null}
+          <Button
+            label={mode === 'equal' ? STRINGS.bill.nextToEqual : STRINGS.bill.nextToItems}
+            onPress={continueToBill}
+          />
+        </View>
+      }
+      contentClassName="px-4 pb-6"
+    >
+      <BillStepHeader
+        title={STRINGS.bill.newTitle}
+        hint={STRINGS.bill.hintNew}
+        currentStep={1}
+        totalSteps={5}
+        stepName={STRINGS.bill.stepNames.participants}
+        helpScreen="newBill"
+      />
+      {members.length === 0 ? (
         <EmptyState
           icon={<Text className="text-3xl">👥</Text>}
           title={STRINGS.bill.noMembersTitle}
@@ -83,86 +125,108 @@ export default function NewBillScreen() {
           actionLabel={STRINGS.bill.manageMembers}
           onAction={() => router.push('/(tabs)/members')}
         />
-      </Screen>
-    );
-  }
+      ) : (
+        <>
+          <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
+            <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
+              {STRINGS.bill.participantTitle}
+            </Text>
+            <Text className="mb-3 mt-1 text-base text-ink-muted dark:text-ink-dark-muted">
+              {STRINGS.bill.participantHint}
+            </Text>
+            <Button
+              label={STRINGS.bill.chooseFrequent}
+              variant="secondary"
+              onPress={selectFrequentMembers}
+              className="mb-3"
+            />
+            <View className="flex-row flex-wrap gap-2">
+              {members.map((member) => (
+                <Chip
+                  key={member.id}
+                  label={`${member.isFrequent ? '⭐ ' : ''}${member.name}`}
+                  selected={participantIds.includes(member.id)}
+                  onPress={() => toggleParticipant(member.id)}
+                />
+              ))}
+            </View>
+          </View>
 
-  return (
-    <Screen
-      footer={
-        <View className="gap-2">
-          {error ? <Text className="text-sm text-red-600 dark:text-red-400">{error}</Text> : null}
-          <Button label={STRINGS.common.continue} onPress={continueToBill} />
-        </View>
-      }
-      contentClassName="px-4 pb-6"
-    >
-      <BillStepHeader title={STRINGS.bill.newTitle} step={STRINGS.bill.step(1, 4)} />
-      <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
+          <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
+            <Text className="mb-3 text-lg font-semibold text-ink dark:text-ink-dark">
+              {STRINGS.bill.payerTitle}
+            </Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerClassName="gap-2"
+              keyboardShouldPersistTaps="handled"
+            >
+              {members.map((member) => (
+                <Chip
+                  key={member.id}
+                  label={member.name}
+                  selected={payerId === member.id}
+                  onPress={() => {
+                    setPayerId(member.id);
+                    setError('');
+                  }}
+                />
+              ))}
+            </ScrollView>
+          </View>
+        </>
+      )}
+
+      <View className="mb-4 gap-3">
         <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
-          {STRINGS.bill.participantTitle}
-        </Text>
-        <Text className="mb-3 mt-1 text-base text-ink-muted dark:text-ink-dark-muted">
-          {STRINGS.bill.participantHint}
-        </Text>
-        <Button
-          label={STRINGS.bill.chooseFrequent}
-          variant="secondary"
-          onPress={selectFrequentMembers}
-          className="mb-3"
-        />
-        <View className="flex-row flex-wrap gap-2">
-          {members.map((member) => (
-            <Chip
-              key={member.id}
-              label={`${member.isFrequent ? '⭐ ' : ''}${member.name}`}
-              selected={participantIds.includes(member.id)}
-              onPress={() => toggleParticipant(member.id)}
-            />
-          ))}
-        </View>
-      </View>
-
-      <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
-        <Text className="mb-3 text-lg font-semibold text-ink dark:text-ink-dark">
-          {STRINGS.bill.payerTitle}
-        </Text>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerClassName="gap-2"
-          keyboardShouldPersistTaps="handled"
-        >
-          {members.map((member) => (
-            <Chip
-              key={member.id}
-              label={member.name}
-              selected={payerId === member.id}
-              onPress={() => {
-                setPayerId(member.id);
-                setError('');
-              }}
-            />
-          ))}
-        </ScrollView>
-      </View>
-
-      <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
-        <Text className="mb-3 text-lg font-semibold text-ink dark:text-ink-dark">
           {STRINGS.bill.modeTitle}
         </Text>
-        <View className="flex-row gap-2">
-          <Chip
-            label={STRINGS.bill.modeEqual}
-            selected={mode === 'equal'}
-            onPress={() => setMode('equal')}
-          />
-          <Chip
-            label={STRINGS.bill.modeItemized}
-            selected={mode === 'itemized'}
-            onPress={() => setMode('itemized')}
-          />
-        </View>
+        <Pressable
+          accessibilityRole="radio"
+          accessibilityState={{ checked: mode === 'equal' }}
+          onPress={() => setMode('equal')}
+          className={`min-h-[88px] justify-center rounded-2xl border p-4 ${
+            mode === 'equal'
+              ? 'border-primary bg-emerald-50 dark:border-primary-dark dark:bg-emerald-950'
+              : 'border-line bg-card dark:border-line-dark dark:bg-card-dark'
+          }`}
+        >
+          <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
+            {STRINGS.bill.modeEqual}
+          </Text>
+          <Text className="mt-1 text-base text-ink-muted dark:text-ink-dark-muted">
+            {STRINGS.bill.modeEqualDescription}
+          </Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="radio"
+          accessibilityState={{ checked: mode === 'itemized' }}
+          onPress={() => setMode('itemized')}
+          className={`min-h-[88px] justify-center rounded-2xl border p-4 ${
+            mode === 'itemized'
+              ? 'border-primary bg-emerald-50 dark:border-primary-dark dark:bg-emerald-950'
+              : 'border-line bg-card dark:border-line-dark dark:bg-card-dark'
+          }`}
+        >
+          <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
+            {STRINGS.bill.modeItemized}
+          </Text>
+          <Text className="mt-1 text-base text-ink-muted dark:text-ink-dark-muted">
+            {STRINGS.bill.modeItemizedDescription}
+          </Text>
+        </Pressable>
+        <Button
+          label={STRINGS.bill.sampleCta}
+          variant="secondary"
+          onPress={loadExample}
+          disabled={hasDraft}
+        />
+        {hasDraft ? (
+          <Text className="text-sm text-ink-muted dark:text-ink-dark-muted">
+            {STRINGS.bill.sampleUnavailable}
+          </Text>
+        ) : null}
       </View>
     </Screen>
   );

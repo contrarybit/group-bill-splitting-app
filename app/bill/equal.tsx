@@ -42,9 +42,16 @@ export default function EqualBillScreen() {
   return (
     <Screen
       contentClassName="gap-5 px-4 pb-6"
-      footer={<Button label={STRINGS.common.continue} onPress={next} />}
+      footer={<Button label={STRINGS.bill.nextToExtras} onPress={next} />}
     >
-      <BillStepHeader title={STRINGS.bill.equalTitle} step={STRINGS.bill.step(2, 4)} />
+      <BillStepHeader
+        title={STRINGS.bill.equalTitle}
+        hint={STRINGS.bill.hintEqual}
+        currentStep={2}
+        totalSteps={5}
+        stepName={STRINGS.bill.stepNames.amount}
+        helpScreen="equal"
+      />
       <MoneyInput
         label={STRINGS.bill.totalAmount}
         value={amountText}

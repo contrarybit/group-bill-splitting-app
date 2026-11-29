@@ -76,10 +76,7 @@ export function PaymentsEditor() {
 
   const fillRemaining = () => {
     if (!primaryPayerId || result.paymentDifference <= 0) return;
-    setPayments([
-      ...bill.payments,
-      { memberId: primaryPayerId, amount: result.paymentDifference },
-    ]);
+    setPayments([...bill.payments, { memberId: primaryPayerId, amount: result.paymentDifference }]);
     setPaymentTexts({});
   };
 
@@ -114,11 +111,18 @@ export function PaymentsEditor() {
             </Text>
           ) : null}
           <SplitPreview />
-          <Button label={STRINGS.bill.finishPayments} onPress={finish} />
+          <Button label={STRINGS.bill.nextToSummary} onPress={finish} />
         </View>
       }
     >
-      <BillStepHeader title={STRINGS.bill.paymentsTitle} step={STRINGS.bill.step(4, 4)} />
+      <BillStepHeader
+        title={STRINGS.bill.paymentsTitle}
+        hint={STRINGS.bill.hintPayments}
+        currentStep={4}
+        totalSteps={5}
+        stepName={STRINGS.bill.stepNames.payments}
+        helpScreen="payments"
+      />
 
       <View className="gap-3 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
         <View className="flex-row flex-wrap gap-2">
@@ -153,10 +157,7 @@ export function PaymentsEditor() {
             <View className="gap-3">
               <MoneyInput
                 label={STRINGS.bill.paidAmount}
-                value={
-                  paymentTexts[primaryPayerId] ??
-                  String(shareAmount(primaryPayerId) || '')
-                }
+                value={paymentTexts[primaryPayerId] ?? String(shareAmount(primaryPayerId) || '')}
                 onChangeText={(text) => setMemberAmount(primaryPayerId, text)}
               />
               <Button
@@ -176,10 +177,7 @@ export function PaymentsEditor() {
               <MoneyInput
                 key={member.id}
                 label={member.name}
-                value={
-                  paymentTexts[member.id] ??
-                  String(shareAmount(member.id) || '')
-                }
+                value={paymentTexts[member.id] ?? String(shareAmount(member.id) || '')}
                 onChangeText={(text) => setMemberAmount(member.id, text)}
               />
             ))}

@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { OnboardingSheet } from '@/components/ui/OnboardingSheet';
 import { Snackbar } from '@/components/ui/Snackbar';
 import { STRINGS } from '@/constants/strings';
 import { useUndo } from '@/hooks/useUndo';
@@ -42,7 +43,10 @@ export default function RootLayout() {
   const settingsHydrated = useSettingsStore((s) => s.hasHydrated);
   const draftHydrated = useDraftBillStore((s) => s.hasHydrated);
   const historyHydrated = useHistoryStore((s) => s.hasHydrated);
+  const hasSeenOnboarding = useSettingsStore((s) => s.hasSeenOnboarding);
+  const setHasSeenOnboarding = useSettingsStore((s) => s.setHasSeenOnboarding);
   const isReady = membersHydrated && settingsHydrated && draftHydrated && historyHydrated;
+  const showOnboarding = isReady && !hasSeenOnboarding;
 
   useEffect(() => {
     if (isReady) {
@@ -63,6 +67,12 @@ export default function RootLayout() {
           <Stack.Screen name="bill" />
         </Stack>
         <StorageErrorNotice />
+        <OnboardingSheet
+          visible={showOnboarding}
+          onComplete={() => {
+            setHasSeenOnboarding(true);
+          }}
+        />
       </View>
     </SafeAreaProvider>
   );

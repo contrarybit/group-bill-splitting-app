@@ -19,6 +19,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 jest.mock('lucide-react-native', () => ({
   Minus: () => null,
   Plus: () => null,
+  Info: () => null,
   AlertTriangle: () => null,
   ArrowLeft: () => null,
 }));

@@ -20,6 +20,7 @@ jest.mock('lucide-react-native', () => ({
   CheckCircle2: () => null,
   ChevronDown: () => null,
   Copy: () => null,
+  Info: () => null,
   Share2: () => null,
   TrendingDown: () => null,
   TrendingUp: () => null,

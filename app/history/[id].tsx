@@ -32,6 +32,8 @@ export default function HistoryBillScreen() {
       result={bill.snapshot.result}
       members={bill.snapshot.members}
       payerBanks={bill.snapshot.payerBanks}
+      helpScreen="history"
+      headerHint={STRINGS.history.detailHint}
     />
   );
 }

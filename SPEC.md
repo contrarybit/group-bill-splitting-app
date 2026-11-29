@@ -172,7 +172,7 @@ export type SplitWarning =
 | Key | Nội dung |
 |---|---|
 | `@chiabill/members` | `{ version, members: Member[] }` |
-| `@chiabill/settings` | `{ version, defaultPayerId?, rounding, defaultVatBp, defaultServiceBp }` |
+| `@chiabill/settings` | `{ version, defaultPayerId?, rounding, defaultVatBp, defaultServiceBp, hasSeenOnboarding }` |
 | `@chiabill/draft` | `{ version, bill: Bill \| null }` |
 | `@chiabill/history` | `{ version, bills: Bill[] }` (tối đa 50, mới nhất đầu) |
 
@@ -308,20 +308,30 @@ Giảm 10%, phí phục vụ 5%, VAT 8%, `before_tax`, làm tròn 1.000 `nearest
 
 ## 5. Màn hình & hành vi chính
 
+### 5.0 Điều hướng, trợ giúp & hướng dẫn
+- Màn Thành viên, Tạo bill, Chia đều, Theo món, Phụ thu, Thanh toán, Tổng kết, Lịch sử và Cài đặt có nút tròn InfoButton trong header; vùng chạm tối thiểu 48×48dp, accessibility label tiếng Việt.
+- InfoButton mở HelpSheet dạng bottom sheet với tiêu đề, giải thích ngắn, ví dụ số nhỏ và nút Đóng. Nội dung từng màn nằm ở `src/constants/help.ts`; mọi nhãn UI nằm ở `src/constants/strings.ts`.
+- HelpSheet không chặn luồng chính; mở trợ giúp sẽ ẩn bàn phím, sheet có thể cuộn và nút đóng nằm trong vùng chạm thuận tiện.
+- Mỗi bước bill hiển thị rõ nút Quay lại, dòng hướng dẫn ngay dưới tiêu đề và tiến trình `Bước x/y · tên bước`. CTA chính ghim đáy trong `Screen`, tên CTA nói rõ bước kế tiếp.
+- Onboarding lần đầu gồm 3 thẻ vuốt, có Bỏ qua; trạng thái đã xem lưu trong settings store (version 2, migrate), có thể mở lại từ Cài đặt.
+
 ### 5.1 Thành viên (`members.tsx`)
 - Ô thêm nhanh ở **đáy màn hình**: gõ tên → Enter = thêm, giữ focus để thêm tiếp.
 - Chip thành viên: chạm = bật/tắt "hay đi cùng" (⭐); vuốt hoặc nút xoá → xoá có **Hoàn tác**.
 - Sắp xếp: ⭐ trước, rồi theo `lastUsedAt` giảm dần, rồi tên.
 - Chạm vào thành viên → sheet sửa tên + thông tin ngân hàng (tuỳ chọn).
+- Header có InfoButton giải thích người trả/góp tiền.
 
 ### 5.2 Tạo bill (`bill/new.tsx`)
 - Lưới chip chọn người tham gia (⭐ đầu danh sách); nút "Chọn cả nhóm ⭐".
 - Chọn **Người trả chính** (mặc định `settings.defaultPayerId`, nếu không có thì người đầu tiên; có thể thêm/sửa nhiều người trả ở bước Thanh toán).
-- Toggle chế độ: **Chia đều** | **Theo món**.
-- CTA đáy: "Tiếp tục" (disable nếu chưa có người trả hoặc chưa có ít nhất 1 người cần chuyển tiền: cần ≥ 2 người tham gia, hoặc 1 người tham gia mà người trả không nằm trong danh sách).
+- Chọn cách chia bằng hai thẻ lớn theo tình huống thực tế, mỗi thẻ có mô tả một dòng: **Chia đều** | **Theo món**.
+- Nút "Xem ví dụ" nạp bill mẫu bữa nhậu 5 người (vịt, gà, hoành thánh); thành viên và dữ liệu đều là giả. Không ghi đè bill nháp đang có.
+- CTA đáy đổi nhãn theo chế độ ("Tiếp: Nhập món" / "Tiếp: Nhập tổng") và kiểm tra điều kiện người trả/người cần chuyển tiền.
 
 ### 5.3 Chia đều (`equal.tsx`)
 - `MoneyInput` lớn + `NumPad` tuỳ biến (phím `000`, `k`, xoá), hiển thị ngay "mỗi người ≈ X".
+- Header hướng dẫn nhập tổng và InfoButton giải thích chia phần.
 
 ### 5.4 Theo món (`items.tsx`)
 - Mỗi dòng: tên, giá, số lượng (− / +), hàng chip người ăn (tick). Nút "Cả bàn" tick tất cả.
@@ -329,6 +339,7 @@ Giảm 10%, phí phục vụ 5%, VAT 8%, `before_tax`, làm tròn 1.000 `nearest
 - Hỗ trợ nhập nhanh kiểu **"Mua nhiều quán"**: khi bật tuỳ chọn "Có người đã trả món này", thêm 1 `BillItem` (mặc định cả nhóm) kèm 1 `Payment` cho người trả.
 - Món mới tự gán "Cả bàn" theo mặc định (có thể đổi trong Cài đặt) để nhập nhanh.
 - Thanh tổng tạm tính dính đáy + cảnh báo món chưa có người.
+- Header hướng dẫn gán người ăn; CTA đáy "Tiếp: Phụ thu".
 
 ### 5.5 Phụ thu (`extras.tsx`)
 - Chip nhanh: VAT `0 / 8 / 10`, Phục vụ `0 / 5 / 10`, + ô nhập tay (hỗ trợ 5,5).
@@ -336,11 +347,13 @@ Giảm 10%, phí phục vụ 5%, VAT 8%, `before_tax`, làm tròn 1.000 `nearest
 - Làm tròn: đơn vị `Không / 1.000 / 5.000 / 10.000`, mode `Gần nhất / Lên / Xuống`.
 - Khối **Xem trước** realtime: Subtotal → Giảm → Phục vụ → VAT → **Tổng**.
 - Mục nâng cao (thu gọn): "Nhập tổng trên hoá đơn" (`totalOverride`).
+- InfoButton giải thích phí phục vụ, VAT, giảm trước/sau thuế và làm tròn.
 
 ### 5.5b Thanh toán — Ai đã trả bao nhiêu (`bill/payments.tsx`)
 - Mặc định: 1 người trả toàn bộ `T` (không cần nhập lại nếu chỉ 1 chủ chi).
 - Chế độ "Nhiều người ứng tiền": nhập số tiền mỗi thành viên đã trả (`MoneyInput` + nút "Phần còn lại" điền nhanh `T - Σ đã nhập`).
 - Cảnh báo `PAYMENTS_MISMATCH` nếu `Σ payments ≠ T`.
+- InfoButton giải thích người góp tiền và khoản dư/thiếu; CTA đáy "Tiếp: Xem tổng kết".
 
 ### 5.6 Tổng kết (`summary.tsx`)
 - Header: tên bill, tổng hoá đơn.
@@ -351,6 +364,7 @@ Giảm 10%, phí phục vụ 5%, VAT 8%, `before_tax`, làm tròn 1.000 `nearest
   - **Copy thông tin chuyển khoản** (cả nhóm hoặc từng người).
   - **Chia sẻ bill** → `Share.share({ message })` của React Native (hiện sheet hệ thống: Zalo, Messenger…).
   - **Lưu & Xong** → đẩy vào lịch sử, xoá draft, về Trang chủ.
+- Header có tiến trình kết thúc và InfoButton giải thích giao dịch cùng chênh lệch do làm tròn.
 
 ### 5.7 Mẫu văn bản
 **Copy từng người:**
@@ -372,6 +386,10 @@ C: 163.000đ
 Chuyển khoản: Vietcombank • TEST-ACCOUNT • TEST USER (dữ liệu giả)
 (Làm tròn nghìn: thu 326.000đ, thiếu 592đ — A chịu)
 ```
+
+### 5.8 Lịch sử & Cài đặt
+- Lịch sử có header với InfoButton; bill đã lưu mở lại bằng SummaryView.
+- Cài đặt có header với InfoButton, một dòng hướng dẫn và nút mở lại onboarding.
 
 ## 6. Ngoài phạm vi (v1)
 - Đồng bộ đám mây, tài khoản, đa thiết bị.

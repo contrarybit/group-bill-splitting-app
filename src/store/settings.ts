@@ -5,7 +5,7 @@ import type { Bp, RoundingConfig, RoundingMode, RoundingUnit } from '@/types';
 import { createSafeJSONStorage } from './storage';
 
 export const SETTINGS_STORAGE_KEY = '@chiabill/settings';
-export const SETTINGS_STORAGE_VERSION = 1;
+export const SETTINGS_STORAGE_VERSION = 2;
 
 export interface PersistedSettingsData {
   defaultPayerId?: string;
@@ -13,6 +13,7 @@ export interface PersistedSettingsData {
   defaultVatBp: Bp;
   defaultServiceBp: Bp;
   defaultAllAssignees: boolean;
+  hasSeenOnboarding: boolean;
 }
 
 interface SettingsState extends PersistedSettingsData {
@@ -23,6 +24,7 @@ interface SettingsState extends PersistedSettingsData {
   setDefaultVatBp: (bp: Bp) => void;
   setDefaultServiceBp: (bp: Bp) => void;
   setDefaultAllAssignees: (enabled: boolean) => void;
+  setHasSeenOnboarding: (seen: boolean) => void;
 }
 
 const VALID_UNITS = new Set<RoundingUnit>([0, 1000, 5000, 10000]);
@@ -46,6 +48,7 @@ export function validateSettingsState(raw: unknown): PersistedSettingsData {
     defaultVatBp: DEFAULT_VAT_BP,
     defaultServiceBp: DEFAULT_SERVICE_BP,
     defaultAllAssignees: true,
+    hasSeenOnboarding: false,
   };
 
   if (!isRecord(raw)) {
@@ -68,6 +71,7 @@ export function validateSettingsState(raw: unknown): PersistedSettingsData {
     defaultServiceBp: isValidBp(raw.defaultServiceBp) ? raw.defaultServiceBp : DEFAULT_SERVICE_BP,
     defaultAllAssignees:
       typeof raw.defaultAllAssignees === 'boolean' ? raw.defaultAllAssignees : true,
+    hasSeenOnboarding: typeof raw.hasSeenOnboarding === 'boolean' ? raw.hasSeenOnboarding : false,
   };
 }
 
@@ -83,6 +87,7 @@ export const useSettingsStore = create<SettingsState>()(
       defaultVatBp: DEFAULT_VAT_BP,
       defaultServiceBp: DEFAULT_SERVICE_BP,
       defaultAllAssignees: true,
+      hasSeenOnboarding: false,
       hasHydrated: false,
       setHasHydrated: (hydrated) => set({ hasHydrated: hydrated }),
       setDefaultPayerId: (defaultPayerId) => set({ defaultPayerId }),
@@ -90,6 +95,7 @@ export const useSettingsStore = create<SettingsState>()(
       setDefaultVatBp: (defaultVatBp) => set({ defaultVatBp }),
       setDefaultServiceBp: (defaultServiceBp) => set({ defaultServiceBp }),
       setDefaultAllAssignees: (defaultAllAssignees) => set({ defaultAllAssignees }),
+      setHasSeenOnboarding: (hasSeenOnboarding) => set({ hasSeenOnboarding }),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
@@ -101,6 +107,7 @@ export const useSettingsStore = create<SettingsState>()(
         defaultVatBp: state.defaultVatBp,
         defaultServiceBp: state.defaultServiceBp,
         defaultAllAssignees: state.defaultAllAssignees,
+        hasSeenOnboarding: state.hasSeenOnboarding,
       }),
       migrate: migrateSettingsState,
       onRehydrateStorage: () => (state) => {

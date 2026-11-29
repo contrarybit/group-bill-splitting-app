@@ -1,10 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  FlatList,
-  Text,
-  Keyboard,
-} from 'react-native';
+import { FlatList, Text, Keyboard } from 'react-native';
 import { BillItemRow } from '@/components/bill/BillItemRow';
 import { BillStepHeader } from '@/components/bill/BillStepHeader';
 import { ItemsEntryFooter } from '@/components/bill/ItemsEntryFooter';
@@ -44,7 +40,10 @@ export function ItemsEditor() {
   );
 
   const participantMembers = useMemo(
-    () => bill?.participantIds.map((id) => members.find((member) => member.id === id)).filter((member) => member !== undefined) ?? [],
+    () =>
+      bill?.participantIds
+        .map((id) => members.find((member) => member.id === id))
+        .filter((member) => member !== undefined) ?? [],
     [bill?.participantIds, members],
   );
 
@@ -177,14 +176,24 @@ export function ItemsEditor() {
             if (!activePriceItemId) return;
             const item = bill.items.find((entry) => entry.id === activePriceItemId);
             if (!item) return;
-            changePriceText(item, `${priceTexts[item.id] ?? String(item.unitPrice || '')}${suffix}`);
+            changePriceText(
+              item,
+              `${priceTexts[item.id] ?? String(item.unitPrice || '')}${suffix}`,
+            );
           }}
           onNextItem={addNextItem}
           onContinue={continueToExtras}
         />
       }
     >
-      <BillStepHeader title={STRINGS.bill.itemsTitle} step={STRINGS.bill.step(2, 4)} />
+      <BillStepHeader
+        title={STRINGS.bill.itemsTitle}
+        hint={STRINGS.bill.hintItems}
+        currentStep={2}
+        totalSteps={5}
+        stepName={STRINGS.bill.stepNames.amount}
+        helpScreen="items"
+      />
       <FlatList
         ref={listRef}
         data={bill.items}
@@ -211,9 +220,7 @@ export function ItemsEditor() {
           />
         }
         renderItem={({ item }) => {
-          const linkedPayment = bill.payments.find(
-            (payment) => payment.sourceItemId === item.id,
-          );
+          const linkedPayment = bill.payments.find((payment) => payment.sourceItemId === item.id);
           return (
             <BillItemRow
               item={item}

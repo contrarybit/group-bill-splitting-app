@@ -5,6 +5,7 @@ import { FlatList, Platform, Pressable, Text, TextInput, View, useColorScheme } 
 import { EditMemberSheet } from '@/components/members/EditMemberSheet';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Screen } from '@/components/ui/Screen';
+import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Snackbar } from '@/components/ui/Snackbar';
 import { STRINGS } from '@/constants/strings';
 import { useHaptics } from '@/hooks/useHaptics';
@@ -173,14 +174,12 @@ export default function MembersScreen() {
         </View>
       }
     >
-      <View className="px-4 pb-2 pt-4">
-        <Text className="text-2xl font-bold text-ink dark:text-ink-dark">
-          {STRINGS.members.title}
-        </Text>
-        <Text className="mt-1 text-sm text-ink-muted dark:text-ink-dark-muted">
-          {STRINGS.members.subtitle}
-        </Text>
-      </View>
+      <ScreenHeader
+        title={STRINGS.members.title}
+        hint={STRINGS.members.hint}
+        helpScreen="members"
+        className="px-4 pt-4"
+      />
 
       <FlatList
         data={sortedMembers}
