@@ -6,6 +6,7 @@ import { Screen } from '@/components/ui/Screen';
 import { BANKS } from '@/constants/banks';
 import { STRINGS } from '@/constants/strings';
 import { toUpperNoAccent } from '@/lib/id';
+import { useTheme } from '@/theme/useTheme';
 import type { BankAccount, Member } from '@/types';
 
 interface EditMemberSheetProps {
@@ -23,6 +24,7 @@ function EditMemberForm({
   onClose: () => void;
   onSave: (id: string, name: string, bank?: BankAccount) => void;
 }) {
+  const theme = useTheme();
   const [name, setName] = useState(member.name);
   const [bankCode, setBankCode] = useState(member.bank?.bankCode ?? '');
   const [accountNumber, setAccountNumber] = useState(member.bank?.accountNumber ?? '');
@@ -78,25 +80,21 @@ function EditMemberForm({
       }
     >
       <View className="px-4 pb-8 pt-4">
-        <Text className="mb-4 text-2xl font-bold text-ink dark:text-ink-dark">
-          {STRINGS.members.editTitle}
-        </Text>
+        <Text className="mb-4 text-2xl font-bold text-primary ">{STRINGS.members.editTitle}</Text>
 
-        <Text className="mb-2 text-sm font-medium text-ink-muted dark:text-ink-dark-muted">
-          {STRINGS.members.nameLabel}
-        </Text>
+        <Text className="mb-2 text-sm font-medium text-muted ">{STRINGS.members.nameLabel}</Text>
         <TextInput
           value={name}
           onChangeText={setName}
           placeholder={STRINGS.members.namePlaceholder}
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor={theme.colors.textMuted}
           autoCapitalize="words"
           autoCorrect={false}
-          className="mb-6 min-h-[48px] rounded-xl border border-line bg-card px-4 text-base text-ink dark:border-line-dark dark:bg-card-dark dark:text-ink-dark"
+          className="mb-6 min-h-[48px] rounded-xl border border-line bg-surface-raised px-4 text-base text-primary   "
         />
 
         <View className="mb-2 flex-row items-center justify-between">
-          <Text className="text-base font-semibold text-ink dark:text-ink-dark">
+          <Text className="text-base font-semibold text-primary ">
             {STRINGS.members.bankSectionTitle}
           </Text>
           {bankCode ? (
@@ -109,9 +107,7 @@ function EditMemberForm({
           ) : null}
         </View>
 
-        <Text className="mb-2 text-sm font-medium text-ink-muted dark:text-ink-dark-muted">
-          {STRINGS.members.bankLabel}
-        </Text>
+        <Text className="mb-2 text-sm font-medium text-muted ">{STRINGS.members.bankLabel}</Text>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -131,21 +127,21 @@ function EditMemberForm({
         {bankCode ? (
           <View className="gap-4">
             <View>
-              <Text className="mb-2 text-sm font-medium text-ink-muted dark:text-ink-dark-muted">
+              <Text className="mb-2 text-sm font-medium text-muted ">
                 {STRINGS.members.accountNumberLabel}
               </Text>
               <TextInput
                 value={accountNumber}
                 onChangeText={(text) => setAccountNumber(text.replace(/\D/g, ''))}
                 placeholder={STRINGS.members.accountNumberPlaceholder}
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={theme.colors.textMuted}
                 inputMode="numeric"
-                className="min-h-[48px] rounded-xl border border-line bg-card px-4 text-base text-ink dark:border-line-dark dark:bg-card-dark dark:text-ink-dark"
+                className="min-h-[48px] rounded-xl border border-line bg-surface-raised px-4 text-base text-primary   "
               />
             </View>
 
             <View>
-              <Text className="mb-2 text-sm font-medium text-ink-muted dark:text-ink-dark-muted">
+              <Text className="mb-2 text-sm font-medium text-muted ">
                 {STRINGS.members.accountNameLabel}
               </Text>
               <TextInput
@@ -153,10 +149,10 @@ function EditMemberForm({
                 onChangeText={setAccountName}
                 onBlur={() => setAccountName(toUpperNoAccent(accountName))}
                 placeholder={STRINGS.members.accountNamePlaceholder}
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={theme.colors.textMuted}
                 autoCapitalize="characters"
                 autoCorrect={false}
-                className="min-h-[48px] rounded-xl border border-line bg-card px-4 text-base text-ink dark:border-line-dark dark:bg-card-dark dark:text-ink-dark"
+                className="min-h-[48px] rounded-xl border border-line bg-surface-raised px-4 text-base text-primary   "
               />
             </View>
           </View>
@@ -172,12 +168,7 @@ export function EditMemberSheet({ member, onClose, onSave }: EditMemberSheetProp
   }
 
   return (
-    <Modal
-      visible
-      animationType="slide"
-      presentationStyle="pageSheet"
-      onRequestClose={onClose}
-    >
+    <Modal visible animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <EditMemberForm key={member.id} member={member} onClose={onClose} onSave={onSave} />
     </Modal>
   );

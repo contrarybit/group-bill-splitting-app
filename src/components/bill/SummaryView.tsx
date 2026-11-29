@@ -15,6 +15,7 @@ import { STRINGS } from '@/constants/strings';
 import type { HelpScreen } from '@/constants/help';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useUndo } from '@/hooks/useUndo';
+import { useTheme } from '@/theme/useTheme';
 import { buildShareText, buildGroupTransferText } from '@/lib/share/buildShareText';
 import { buildTransferText } from '@/lib/share/buildTransferText';
 import { formatVnd } from '@/lib/money/format';
@@ -39,6 +40,7 @@ export function SummaryView({
   helpScreen = 'summary',
   headerHint = STRINGS.bill.hintSummary,
 }: SummaryViewProps) {
+  const theme = useTheme();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const snackbar = useUndo();
@@ -156,14 +158,24 @@ export function SummaryView({
               onPress={copyAll}
               disabled={recipients.length === 0}
               className="flex-1 px-2"
-              icon={<Copy size={18} color={copiedKey === 'group' ? '#FFFFFF' : '#059669'} />}
+              icon={
+                <Copy
+                  size={18}
+                  color={copiedKey === 'group' ? theme.colors.onAccent : theme.colors.accent}
+                />
+              }
             />
             <Button
               label={copiedKey === 'share' ? STRINGS.common.copied : STRINGS.summary.shareBill}
               variant={copiedKey === 'share' ? 'primary' : 'secondary'}
               onPress={() => void shareBill()}
               className="flex-1 px-2"
-              icon={<Share2 size={18} color={copiedKey === 'share' ? '#FFFFFF' : '#059669'} />}
+              icon={
+                <Share2
+                  size={18}
+                  color={copiedKey === 'share' ? theme.colors.onAccent : theme.colors.accent}
+                />
+              }
             />
           </View>
           {onSave ? <Button label={STRINGS.summary.saveAndFinish} onPress={onSave} /> : null}
@@ -179,10 +191,10 @@ export function SummaryView({
         helpScreen={helpScreen}
       />
       <View className="gap-1">
-        <Text className="text-base text-ink-muted dark:text-ink-dark-muted">{bill.title}</Text>
+        <Text className="text-base text-muted ">{bill.title}</Text>
       </View>
 
-      <View className="gap-3 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
+      <View className="gap-3 rounded-2xl border border-line bg-surface-raised p-4  ">
         <SummaryMoneyLine
           label={STRINGS.summary.totalBill}
           value={formatVnd(result.total)}
@@ -203,13 +215,9 @@ export function SummaryView({
       <SummaryWarnings result={result} />
 
       <View className="gap-3">
-        <Text className="text-xl font-bold text-ink dark:text-ink-dark">
-          {STRINGS.summary.transactions}
-        </Text>
+        <Text className="text-xl font-bold text-primary ">{STRINGS.summary.transactions}</Text>
         {result.settlements.length === 0 ? (
-          <Text className="text-base text-ink-muted dark:text-ink-dark-muted">
-            {STRINGS.summary.noTransfers}
-          </Text>
+          <Text className="text-base text-muted ">{STRINGS.summary.noTransfers}</Text>
         ) : (
           result.settlements.map((settlement, index) => {
             const from = members[settlement.fromId]?.name ?? settlement.fromId;
@@ -217,12 +225,12 @@ export function SummaryView({
             return (
               <View
                 key={`${settlement.fromId}-${settlement.toId}-${index}`}
-                className="gap-2 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark"
+                className="gap-2 rounded-2xl border border-line bg-surface-raised p-4  "
               >
-                <Text className="text-base font-semibold text-ink dark:text-ink-dark">
+                <Text className="text-base font-semibold text-primary ">
                   {STRINGS.summary.sendTransfer(from, to)}
                 </Text>
-                <Text className="text-2xl font-bold tabular-nums text-ink dark:text-ink-dark">
+                <Text className="text-2xl font-bold tabular-nums text-primary ">
                   {formatVnd(settlement.amount)}
                 </Text>
               </View>
@@ -234,9 +242,7 @@ export function SummaryView({
       <SummaryShareDetails shares={result.shares} members={members} />
 
       <View className="gap-3">
-        <Text className="text-xl font-bold text-ink dark:text-ink-dark">
-          {STRINGS.summary.bankDetails}
-        </Text>
+        <Text className="text-xl font-bold text-primary ">{STRINGS.summary.bankDetails}</Text>
         {recipients.map(([recipientId, amount]) => {
           const bank = payerBanks[recipientId];
           const name = members[recipientId]?.name ?? recipientId;
@@ -244,17 +250,15 @@ export function SummaryView({
           return (
             <View
               key={recipientId}
-              className="gap-2 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark"
+              className="gap-2 rounded-2xl border border-line bg-surface-raised p-4  "
             >
-              <Text className="text-lg font-semibold text-ink dark:text-ink-dark">{name}</Text>
+              <Text className="text-lg font-semibold text-primary ">{name}</Text>
               {bank ? (
-                <Text className="text-base text-ink-muted dark:text-ink-dark-muted">
+                <Text className="text-base text-muted ">
                   {`${bank.bankName} • ${bank.accountNumber} • ${bank.accountName}`}
                 </Text>
               ) : (
-                <Text className="text-base text-ink-muted dark:text-ink-dark-muted">
-                  {STRINGS.summary.noBank}
-                </Text>
+                <Text className="text-base text-muted ">{STRINGS.summary.noBank}</Text>
               )}
               <SummaryMoneyLine label={STRINGS.summary.transferAmount} value={formatVnd(amount)} />
               <View className="flex-row gap-2">
@@ -263,7 +267,12 @@ export function SummaryView({
                   variant={isCopied ? 'primary' : 'secondary'}
                   onPress={() => copyRecipient(recipientId)}
                   className="flex-1 px-2"
-                  icon={<Copy size={18} color={isCopied ? '#FFFFFF' : '#059669'} />}
+                  icon={
+                    <Copy
+                      size={18}
+                      color={isCopied ? theme.colors.onAccent : theme.colors.accent}
+                    />
+                  }
                 />
                 {onSave ? (
                   <Button

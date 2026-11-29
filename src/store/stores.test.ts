@@ -82,6 +82,13 @@ describe('useSettingsStore', () => {
     expect(state.defaultServiceBp).toBe(500);
     expect(state.defaultAllAssignees).toBe(false);
     expect(state.hasSeenOnboarding).toBe(true);
+    useSettingsStore.getState().setTheme({ mode: 'dark', style: 'glass', fontScale: 'large' });
+    expect(useSettingsStore.getState().theme).toEqual({
+      mode: 'dark',
+      style: 'glass',
+      accent: 'green',
+      fontScale: 'large',
+    });
 
     expect(validateSettingsState('broken')).toEqual({
       defaultPayerId: undefined,
@@ -90,6 +97,7 @@ describe('useSettingsStore', () => {
       defaultServiceBp: 0,
       defaultAllAssignees: true,
       hasSeenOnboarding: false,
+      theme: { mode: 'system', style: 'standard', accent: 'green', fontScale: 'normal' },
     });
 
     expect(
@@ -109,12 +117,28 @@ describe('useSettingsStore', () => {
       defaultServiceBp: 500,
       defaultAllAssignees: false,
       hasSeenOnboarding: false,
+      theme: { mode: 'system', style: 'standard', accent: 'green', fontScale: 'normal' },
     });
 
     expect(
       migrateSettingsState({ defaultAllAssignees: true, hasSeenOnboarding: true }, 1)
         .hasSeenOnboarding,
     ).toBe(true);
+
+    expect(
+      migrateSettingsState(
+        {
+          defaultVatBp: 800,
+          hasSeenOnboarding: true,
+          theme: { mode: 'dark', style: 'amoled', accent: 'violet', fontScale: 'xlarge' },
+        },
+        2,
+      ),
+    ).toMatchObject({
+      defaultVatBp: 800,
+      hasSeenOnboarding: true,
+      theme: { mode: 'dark', style: 'amoled', accent: 'violet', fontScale: 'xlarge' },
+    });
   });
 });
 

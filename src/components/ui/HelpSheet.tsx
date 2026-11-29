@@ -26,24 +26,20 @@ export function HelpSheet({ visible, content, onClose }: HelpSheetProps) {
           accessibilityRole="button"
           accessibilityLabel={STRINGS.common.close}
           onPress={onClose}
-          className="absolute inset-0 bg-black/50"
+          className="absolute inset-0 bg-overlay"
         />
         <KeyboardAvoidingView behavior="padding">
           <View
             accessibilityViewIsModal
-            className="rounded-t-3xl border border-line bg-card px-5 pt-5 dark:border-line-dark dark:bg-card-dark"
+            className="rounded-t-3xl border border-line bg-surface-raised px-5 pt-5  "
             style={{ maxHeight: '90%', paddingBottom: Math.max(insets.bottom, 16) }}
           >
-            <View className="mb-4 h-1.5 w-10 self-center rounded-full bg-line dark:bg-line-dark" />
+            <View className="mb-4 h-1.5 w-10 self-center rounded-full bg-line " />
             <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-              <Text className="text-xl font-bold text-ink dark:text-ink-dark">{content.title}</Text>
-              <Text className="mt-3 text-base leading-6 text-ink-muted dark:text-ink-dark-muted">
-                {content.description}
-              </Text>
-              <View className="mb-4 mt-4 rounded-2xl bg-surface p-4 dark:bg-surface-dark">
-                <Text className="text-base leading-6 text-ink dark:text-ink-dark">
-                  {content.example}
-                </Text>
+              <Text className="text-xl font-bold text-primary ">{content.title}</Text>
+              <Text className="mt-3 text-base leading-6 text-muted ">{content.description}</Text>
+              <View className="mb-4 mt-4 rounded-2xl bg-surface p-4 ">
+                <Text className="text-base leading-6 text-primary ">{content.example}</Text>
               </View>
             </ScrollView>
             <Button label={STRINGS.help.close} onPress={onClose} className="mt-5" />

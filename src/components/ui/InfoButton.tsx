@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Info } from 'lucide-react-native';
-import { Keyboard, Pressable, useColorScheme } from 'react-native';
+import { Keyboard, Pressable } from 'react-native';
 import { HELP_CONTENT, type HelpScreen } from '@/constants/help';
 import { STRINGS } from '@/constants/strings';
+import { useTheme } from '@/theme/useTheme';
 import { HelpSheet } from './HelpSheet';
 
 interface InfoButtonProps {
@@ -11,7 +12,7 @@ interface InfoButtonProps {
 
 export function InfoButton({ screen }: InfoButtonProps) {
   const [visible, setVisible] = useState(false);
-  const isDark = useColorScheme() === 'dark';
+  const theme = useTheme();
 
   const openHelp = () => {
     Keyboard.dismiss();
@@ -24,9 +25,9 @@ export function InfoButton({ screen }: InfoButtonProps) {
         accessibilityRole="button"
         accessibilityLabel={STRINGS.help.openAccessibility}
         onPress={openHelp}
-        className="h-12 w-12 items-center justify-center rounded-full border border-line bg-card active:opacity-70 dark:border-line-dark dark:bg-card-dark"
+        className="h-12 w-12 items-center justify-center rounded-full border border-line bg-surface-raised active:opacity-70"
       >
-        <Info color={isDark ? '#34D399' : '#059669'} size={22} />
+        <Info color={theme.colors.accent} size={22} />
       </Pressable>
       <HelpSheet
         visible={visible}

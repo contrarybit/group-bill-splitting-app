@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { History, Trash2 } from 'lucide-react-native';
-import { FlatList, Pressable, Text, View, useColorScheme } from 'react-native';
+import { FlatList, Pressable, Text, View } from 'react-native';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
@@ -10,6 +10,7 @@ import { formatVnd } from '@/lib/money/format';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useUndo } from '@/hooks/useUndo';
 import { useHistoryStore } from '@/store/history';
+import { useTheme } from '@/theme/useTheme';
 import type { Bill } from '@/types';
 
 function formatSavedDate(timestamp: number): string {
@@ -18,7 +19,7 @@ function formatSavedDate(timestamp: number): string {
 }
 
 export default function HistoryScreen() {
-  const isDark = useColorScheme() === 'dark';
+  const theme = useTheme();
   const bills = useHistoryStore((state) => state.bills);
   const removeBill = useHistoryStore((state) => state.removeBill);
   const restoreBill = useHistoryStore((state) => state.restoreBill);
@@ -62,7 +63,7 @@ export default function HistoryScreen() {
         ListEmptyComponent={
           <View className="flex-1 justify-center">
             <EmptyState
-              icon={<History color={isDark ? '#94A3B8' : '#64748B'} size={28} />}
+              icon={<History color={theme.colors.textMuted} size={28} />}
               title={STRINGS.history.emptyTitle}
               description={STRINGS.history.emptyDesc}
               actionLabel={STRINGS.home.newBillCta}
@@ -71,19 +72,19 @@ export default function HistoryScreen() {
           </View>
         }
         renderItem={({ item }) => (
-          <View className="mb-3 flex-row items-center rounded-2xl border border-line bg-card p-3 dark:border-line-dark dark:bg-card-dark">
+          <View className="mb-3 flex-row items-center rounded-2xl border border-line bg-surface-raised p-3  ">
             <Pressable
               accessibilityRole="button"
               onPress={() => router.push({ pathname: '/history/[id]', params: { id: item.id } })}
               className="min-h-[64px] flex-1 justify-center pr-2 active:opacity-70"
             >
-              <Text numberOfLines={1} className="text-lg font-semibold text-ink dark:text-ink-dark">
+              <Text numberOfLines={1} className="text-lg font-semibold text-primary ">
                 {item.title}
               </Text>
-              <Text className="text-sm text-ink-muted dark:text-ink-dark-muted">
+              <Text className="text-sm text-muted ">
                 {STRINGS.history.savedAt(formatSavedDate(item.updatedAt))}
               </Text>
-              <Text className="text-xl font-bold tabular-nums text-ink dark:text-ink-dark">
+              <Text className="text-xl font-bold tabular-nums text-primary ">
                 {formatVnd(item.snapshot.result.total)}
               </Text>
             </Pressable>
@@ -93,7 +94,7 @@ export default function HistoryScreen() {
               onPress={() => deleteBill(item)}
               className="h-12 w-12 items-center justify-center rounded-xl active:opacity-70"
             >
-              <Trash2 color={isDark ? '#F87171' : '#DC2626'} size={20} />
+              <Trash2 color={theme.colors.danger} size={20} />
             </Pressable>
           </View>
         )}

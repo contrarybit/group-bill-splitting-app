@@ -115,7 +115,7 @@ export function ExtrasEditor() {
       contentClassName="gap-5 px-4 pb-6"
       footer={
         <View className="gap-2">
-          {error ? <Text className="text-sm text-red-600 dark:text-red-400">{error}</Text> : null}
+          {error ? <Text className="text-sm text-danger ">{error}</Text> : null}
           <SplitPreview />
           <Button label={STRINGS.bill.nextToPayments} onPress={continueToPayments} />
         </View>
@@ -180,10 +180,8 @@ export function ExtrasEditor() {
         onTimingChange={(discountTiming) => updateExtras({ discountTiming })}
       />
 
-      <View className="gap-3 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
-        <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
-          {STRINGS.bill.roundingTitle}
-        </Text>
+      <View className="gap-3 rounded-2xl border border-line bg-surface-raised p-4  ">
+        <Text className="text-lg font-semibold text-primary ">{STRINGS.bill.roundingTitle}</Text>
         <View className="flex-row flex-wrap gap-2">
           {ROUNDING_UNITS.map((unit) => (
             <Chip
@@ -218,7 +216,7 @@ export function ExtrasEditor() {
         onPress={() => setAdvancedExpanded((expanded) => !expanded)}
       />
       {advancedExpanded ? (
-        <View className="gap-3 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
+        <View className="gap-3 rounded-2xl border border-line bg-surface-raised p-4  ">
           <Chip
             label={STRINGS.bill.enableOverride}
             selected={bill.extras.totalOverride !== undefined}

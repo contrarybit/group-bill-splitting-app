@@ -65,9 +65,7 @@ export function ItemsEntryFooter({
       <SplitPreview />
       <Button label={STRINGS.bill.nextToExtras} onPress={onContinue} disabled={!canContinue} />
       {!canContinue && validationMessage ? (
-        <Text className="text-center text-sm text-ink-muted dark:text-ink-dark-muted">
-          {validationMessage}
-        </Text>
+        <Text className="text-center text-sm text-muted ">{validationMessage}</Text>
       ) : null}
     </View>
   );

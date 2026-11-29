@@ -2,33 +2,41 @@
 module.exports = {
   content: ['./app/**/*.{js,jsx,ts,tsx}', './src/**/*.{js,jsx,ts,tsx}'],
   presets: [require('nativewind/preset')],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        // Light & Dark semantic tokens (contrast >= 4.5:1)
-        surface: {
-          DEFAULT: '#F8FAFC', // Slate-50
-          dark: '#020617', // Slate-950
-        },
-        card: {
-          DEFAULT: '#FFFFFF',
-          dark: '#0F172A', // Slate-900
-        },
-        line: {
-          DEFAULT: '#E2E8F0', // Slate-200
-          dark: '#1E293B', // Slate-800
-        },
-        primary: {
-          DEFAULT: '#059669', // Emerald-600
-          dark: '#34D399', // Emerald-400
-        },
-        ink: {
-          DEFAULT: '#0F172A', // Slate-900
-          muted: '#64748B', // Slate-500
-          dark: '#F8FAFC', // Slate-50
-          'dark-muted': '#94A3B8', // Slate-400
-        },
+        app: 'var(--color-app)',
+        surface: 'var(--color-surface)',
+        'surface-raised': 'var(--color-surface-raised)',
+        primary: 'var(--color-text-primary)',
+        muted: 'var(--color-text-muted)',
+        line: 'var(--color-border-line)',
+        accent: 'var(--color-accent)',
+        'accent-text': 'var(--color-accent-text)',
+        'on-accent': 'var(--color-text-on-accent)',
+        success: 'var(--color-success)',
+        danger: 'var(--color-danger)',
+        warning: 'var(--color-warning)',
+        'success-subtle': 'var(--color-success-subtle)',
+        'danger-subtle': 'var(--color-danger-subtle)',
+        'warning-subtle': 'var(--color-warning-subtle)',
+        'accent-subtle': 'var(--color-accent-subtle)',
+        inverse: 'var(--color-inverse)',
+        'on-inverse': 'var(--color-text-on-inverse)',
+        'on-danger': 'var(--color-text-on-danger)',
+        overlay: 'var(--color-overlay)',
+      },
+      fontSize: {
+        xs: ['var(--font-size-xs)', { lineHeight: 'var(--line-height-xs)' }],
+        sm: ['var(--font-size-sm)', { lineHeight: 'var(--line-height-sm)' }],
+        base: ['var(--font-size-base)', { lineHeight: 'var(--line-height-base)' }],
+        lg: ['var(--font-size-lg)', { lineHeight: 'var(--line-height-lg)' }],
+        xl: ['var(--font-size-xl)', { lineHeight: 'var(--line-height-xl)' }],
+        '2xl': ['var(--font-size-2xl)', { lineHeight: 'var(--line-height-2xl)' }],
+        '3xl': ['var(--font-size-3xl)', { lineHeight: 'var(--line-height-3xl)' }],
+        '4xl': ['var(--font-size-4xl)', { lineHeight: 'var(--line-height-4xl)' }],
+        '5xl': ['var(--font-size-5xl)', { lineHeight: 'var(--line-height-5xl)' }],
+        '6xl': ['var(--font-size-6xl)', { lineHeight: 'var(--line-height-6xl)' }],
       },
     },
   },

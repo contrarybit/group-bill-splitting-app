@@ -1,9 +1,10 @@
 import { Minus, Plus } from 'lucide-react-native';
 import { memo } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View, useColorScheme } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { STRINGS } from '@/constants/strings';
+import { useTheme } from '@/theme/useTheme';
 import type { BillItem, Member } from '@/types';
 
 interface BillItemRowProps {
@@ -41,7 +42,7 @@ function BillItemRowComponent({
   nameRef,
   priceRef,
 }: BillItemRowProps) {
-  const isDark = useColorScheme() === 'dark';
+  const theme = useTheme();
 
   const updateQuantity = (delta: number) => {
     const quantity = Math.max(1, item.quantity + delta);
@@ -55,7 +56,7 @@ function BillItemRowComponent({
   return (
     <View
       testID={`bill-item-${item.id}`}
-      className="mb-3 gap-3 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark"
+      className="mb-3 gap-3 rounded-2xl border border-line bg-surface-raised p-4  "
     >
       <View className="flex-row gap-2">
         <TextInput
@@ -68,8 +69,9 @@ function BillItemRowComponent({
           autoCapitalize="words"
           autoCorrect={false}
           placeholder={STRINGS.bill.itemNamePlaceholder}
+          placeholderTextColor={theme.colors.textMuted}
           accessibilityLabel={STRINGS.bill.itemName}
-          className="min-h-[52px] flex-1 rounded-xl border border-line bg-surface px-3 text-base text-ink dark:border-line-dark dark:bg-surface-dark dark:text-ink-dark"
+          className="min-h-[52px] flex-1 rounded-xl border border-line bg-surface px-3 text-base text-primary   "
         />
         <TextInput
           ref={priceRef}
@@ -79,15 +81,14 @@ function BillItemRowComponent({
           inputMode="numeric"
           selectTextOnFocus
           placeholder={STRINGS.bill.itemPricePlaceholder}
+          placeholderTextColor={theme.colors.textMuted}
           accessibilityLabel={STRINGS.bill.itemPrice}
-          className="min-h-[52px] w-28 rounded-xl border border-line bg-surface px-3 text-base text-ink dark:border-line-dark dark:bg-surface-dark dark:text-ink-dark"
+          className="min-h-[52px] w-28 rounded-xl border border-line bg-surface px-3 text-base text-primary   "
         />
       </View>
 
       <View className="flex-row items-center justify-between">
-        <Text className="text-base font-medium text-ink dark:text-ink-dark">
-          {STRINGS.bill.quantity}
-        </Text>
+        <Text className="text-base font-medium text-primary ">{STRINGS.bill.quantity}</Text>
         <View className="flex-row items-center gap-3">
           <Pressable
             accessibilityRole="button"
@@ -95,30 +96,26 @@ function BillItemRowComponent({
             accessibilityState={{ disabled: item.quantity <= 1 }}
             disabled={item.quantity <= 1}
             onPress={() => updateQuantity(-1)}
-            className="h-12 w-12 items-center justify-center rounded-full border border-line dark:border-line-dark"
+            className="h-12 w-12 items-center justify-center rounded-full border border-line "
           >
-            <Minus color={isDark ? '#E2E8F0' : '#0F172A'} size={18} />
+            <Minus color={theme.colors.textPrimary} size={18} />
           </Pressable>
-          <Text className="min-w-[32px] text-center text-lg font-semibold tabular-nums text-ink dark:text-ink-dark">
+          <Text className="min-w-[32px] text-center text-lg font-semibold tabular-nums text-primary ">
             {item.quantity}
           </Text>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={STRINGS.bill.increaseQuantity}
             onPress={() => updateQuantity(1)}
-            className="h-12 w-12 items-center justify-center rounded-full border border-line dark:border-line-dark"
+            className="h-12 w-12 items-center justify-center rounded-full border border-line "
           >
-            <Plus color={isDark ? '#E2E8F0' : '#0F172A'} size={18} />
+            <Plus color={theme.colors.textPrimary} size={18} />
           </Pressable>
         </View>
       </View>
 
       <View className="gap-2">
-        <Button
-          label={STRINGS.bill.allAssignees}
-          variant="secondary"
-          onPress={onAssignAll}
-        />
+        <Button label={STRINGS.bill.allAssignees} variant="secondary" onPress={onAssignAll} />
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -137,10 +134,8 @@ function BillItemRowComponent({
         </ScrollView>
       </View>
 
-      <View className="gap-2 border-t border-line pt-3 dark:border-line-dark">
-        <Text className="text-sm font-medium text-ink-muted dark:text-ink-dark-muted">
-          {STRINGS.bill.paidBy}
-        </Text>
+      <View className="gap-2 border-t border-line pt-3 ">
+        <Text className="text-sm font-medium text-muted ">{STRINGS.bill.paidBy}</Text>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}

@@ -15,6 +15,8 @@ import { useHistoryStore } from '@/store/history';
 import { useMembersStore } from '@/store/members';
 import { useSettingsStore } from '@/store/settings';
 import { setStorageErrorListener } from '@/store/storage';
+import { ThemeProvider } from '@/theme/ThemeProvider';
+import { useTheme } from '@/theme/useTheme';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -35,6 +37,35 @@ function StorageErrorNotice() {
     >
       <Snackbar visible={visible} message={message} onDismiss={dismiss} />
     </View>
+  );
+}
+
+function RootContent({
+  showOnboarding,
+  setHasSeenOnboarding,
+}: {
+  showOnboarding: boolean;
+  setHasSeenOnboarding: (seen: boolean) => void;
+}) {
+  const theme = useTheme();
+
+  return (
+    <>
+      <StatusBar style={theme.colorScheme === 'dark' ? 'light' : 'dark'} />
+      <View className="flex-1 bg-app">
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="bill" />
+        </Stack>
+        <StorageErrorNotice />
+        <OnboardingSheet
+          visible={showOnboarding}
+          onComplete={() => {
+            setHasSeenOnboarding(true);
+          }}
+        />
+      </View>
+    </>
   );
 }
 
@@ -60,20 +91,9 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style="auto" />
-      <View className="flex-1">
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="bill" />
-        </Stack>
-        <StorageErrorNotice />
-        <OnboardingSheet
-          visible={showOnboarding}
-          onComplete={() => {
-            setHasSeenOnboarding(true);
-          }}
-        />
-      </View>
+      <ThemeProvider>
+        <RootContent showOnboarding={showOnboarding} setHasSeenOnboarding={setHasSeenOnboarding} />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }

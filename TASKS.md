@@ -82,6 +82,7 @@
 - [x] **P4-T5 Lưu lịch sử:** nút "Lưu & Xong" → ghi `snapshot` vào `useHistoryStore` (giới hạn 50), xoá draft, cập nhật `lastUsedAt` của thành viên. Tab Lịch sử + `history/[id].tsx` xem lại bằng `SummaryView`; xoá có Hoàn tác.
 - [x] **P4-T6 Hoàn thiện UX:** haptics, empty state, dark mode, icon/splash, tên app tiếng Việt; kiểm tra trực quan font scale 130–150% còn chờ QA tay.
 - [x] **P4-T6b Điều hướng & hướng dẫn:** InfoButton/HelpSheet cho các màn yêu cầu, header bill có tiến trình/hướng dẫn/quay lại, CTA đáy theo ngữ cảnh, thẻ chọn tình huống + bill mẫu giả, onboarding 3 thẻ lưu trong settings và mở lại từ Cài đặt; cập nhật SPEC mục 5.
+- [x] **P4-T6c Hệ thống theme:** token CSS variable, mode/style/accent/fontScale trong settings version 3, migrate dữ liệu cũ, màn chọn theme + xem trước + reset, glass fallback/reduced-transparency, đồng bộ meta/theme background; test provider, migration và tương phản.
 - [ ] **P4-T7 QA ma trận:** checklist QA tay đã lập bên dưới; chưa chạy trên iPhone/Android thật hoặc simulator.
 - [ ] **P4-T8 Build thử nghiệm:** `eas.json` preview và app identifiers đã cấu hình; chưa tạo APK/IPA vì EAS CLI chưa đăng nhập.
 - [ ] **(Tuỳ chọn) P4-T9 Chia sẻ dạng ảnh:** `react-native-view-shot` + `expo-sharing`, chỉ làm khi T1–T8 hoàn tất và được duyệt.
@@ -98,6 +99,7 @@
 
 - P4-T7 chưa chạy trên thiết bị thật/simulator: cần xác minh safe area, bàn phím, dark mode và font scale 130–150%.
 - P4-T8 chưa thể tạo APK/IPA: cần đăng nhập Expo/EAS; iOS build còn cần Apple signing credentials.
+- Hiệu ứng blur Glass áp dụng trên web khi trình duyệt hỗ trợ `backdrop-filter`; native và trình duyệt không hỗ trợ dùng nền đặc dự phòng.
 
 ### Checklist QA tay
 
@@ -105,6 +107,8 @@
 - [ ] iPhone SE: bàn phím, footer CTA, thẻ giao dịch và chữ lớn 130%/150%.
 - [ ] Android gesture navigation và 3-button navigation: footer không bị thanh hệ thống che.
 - [ ] Dark/light mode: tổng kết, chênh lệch, thẻ ngân hàng, Snackbar và tab Lịch sử.
+- [ ] Giao diện: system đổi theo thiết bị; thử mọi mode/style/accent/fontScale, gồm AMOLED/Giấy xung đột và chú thích.
+- [ ] Glass: kiểm tra blur + độ tương phản trên web có hỗ trợ, fallback nền đặc và `prefers-reduced-transparency` / `prefers-reduced-motion`.
 - [ ] HelpSheet: mở từ mọi header, bàn phím được ẩn, nút Đóng không bị vùng system bar che.
 - [ ] Onboarding: vuốt đủ 3 thẻ, Bỏ qua, mở lại từ Cài đặt; trạng thái giữ nguyên sau khi khởi động lại.
 - [ ] Bill mẫu: tạo 5 thành viên giả, vịt/gà/hoành thánh, thanh toán mẫu khớp tổng; không ghi đè draft.

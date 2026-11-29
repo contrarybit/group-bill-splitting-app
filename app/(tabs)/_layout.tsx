@@ -1,26 +1,24 @@
 import { Tabs } from 'expo-router';
 import { History, Home, Settings, Users } from 'lucide-react-native';
-import { useColorScheme } from 'react-native';
+import { View } from 'react-native';
 import { STRINGS } from '@/constants/strings';
+import { useTheme } from '@/theme/useTheme';
 
 export default function TabsLayout() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
-
-  const activeTint = isDark ? '#34D399' : '#059669';
-  const inactiveTint = isDark ? '#94A3B8' : '#64748B';
-  const tabBg = isDark ? '#0F172A' : '#FFFFFF';
-  const tabBorder = isDark ? '#1E293B' : '#E2E8F0';
+  const theme = useTheme();
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: activeTint,
-        tabBarInactiveTintColor: inactiveTint,
+        tabBarActiveTintColor: theme.colors.accent,
+        tabBarInactiveTintColor: theme.colors.textMuted,
+        tabBarBackground: () => (
+          <View nativeID="theme-tab-background" className="absolute inset-0 bg-surface-raised" />
+        ),
         tabBarStyle: {
-          backgroundColor: tabBg,
-          borderTopColor: tabBorder,
+          backgroundColor: 'transparent',
+          borderTopColor: theme.colors.borderLine,
         },
       }}
     >

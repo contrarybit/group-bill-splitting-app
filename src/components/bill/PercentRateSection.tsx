@@ -1,5 +1,6 @@
 import { Text, TextInput, View } from 'react-native';
 import { Chip } from '@/components/ui/Chip';
+import { useTheme } from '@/theme/useTheme';
 
 interface PercentRateSectionProps {
   label: string;
@@ -20,9 +21,11 @@ export function PercentRateSection({
   onChangeText,
   onSelectRate,
 }: PercentRateSectionProps) {
+  const theme = useTheme();
+
   return (
-    <View className="gap-3 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
-      <Text className="text-lg font-semibold text-ink dark:text-ink-dark">{label}</Text>
+    <View className="gap-3 rounded-2xl border border-line bg-surface-raised p-4  ">
+      <Text className="text-lg font-semibold text-primary ">{label}</Text>
       <View className="flex-row gap-2">
         {quickRates.map(({ bp, label: rateLabel }) => (
           <Chip
@@ -41,7 +44,8 @@ export function PercentRateSection({
         selectTextOnFocus
         accessibilityLabel={label}
         placeholder={placeholder}
-        className="min-h-[52px] rounded-xl border border-line bg-surface px-4 text-base text-ink dark:border-line-dark dark:bg-surface-dark dark:text-ink-dark"
+        placeholderTextColor={theme.colors.textMuted}
+        className="min-h-[52px] rounded-xl border border-line bg-surface px-4 text-base text-primary   "
       />
     </View>
   );

@@ -7,7 +7,11 @@ export type HelpScreen =
   | 'payments'
   | 'summary'
   | 'history'
-  | 'settings';
+  | 'settings'
+  | 'themeMode'
+  | 'themeStyle'
+  | 'themeAccent'
+  | 'fontScale';
 
 export interface HelpContent {
   title: string;
@@ -68,5 +72,28 @@ export const HELP_CONTENT: Record<HelpScreen, HelpContent> = {
     title: 'Cài đặt',
     description: 'Các lựa chọn ở đây là mặc định cho bill mới. Thay đổi không sửa các bill đã lưu.',
     example: 'Đặt VAT 8% để bill mới tự điền mức này.',
+  },
+  themeMode: {
+    title: 'Chế độ sáng/tối',
+    description:
+      'Theo thiết bị sẽ đổi sáng/tối cùng cài đặt hệ thống. Bạn cũng có thể cố định một chế độ.',
+    example: 'Chọn Tối để giữ nền tối ngay cả khi thiết bị đang dùng chế độ sáng.',
+  },
+  themeStyle: {
+    title: 'Phong cách giao diện',
+    description:
+      'Chọn kiểu hiển thị. AMOLED chỉ dùng nền đen ở chế độ tối; Giấy chỉ dùng ở chế độ sáng.',
+    example: 'Chọn Kính để xem các thẻ bán trong suốt; thiết bị không hỗ trợ sẽ dùng nền đặc.',
+  },
+  themeAccent: {
+    title: 'Màu nhấn',
+    description:
+      'Màu nhấn đổi nút chính, lựa chọn đang bật và điểm nhấn; không đổi trạng thái đúng/sai.',
+    example: 'Chọn xanh dương để nút tiếp tục và mục đang chọn chuyển sang tông xanh dương.',
+  },
+  fontScale: {
+    title: 'Cỡ chữ',
+    description: 'Tăng cỡ chữ để dễ đọc hơn; nội dung và số tiền không thay đổi.',
+    example: 'Chọn Rất lớn để tăng chữ trong nút, thẻ và tiêu đề.',
   },
 };

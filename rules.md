@@ -82,8 +82,11 @@
 
 ## 7. NativeWind / UI
 - Chỉ dùng `className`. `style={{}}` chỉ cho giá trị động (inset, animation).
-- Design token (màu, spacing, radius, font size) khai báo trong `tailwind.config.js`; không dùng màu hex rải rác.
-- Hỗ trợ dark mode bằng `dark:` (nhà hàng thường tối): khai báo token light + dark trong `tailwind.config.js` (dark: nền Slate-950, thẻ Slate-900, viền Slate-800, primary Emerald-400, đảm bảo tương phản chữ ≥ 4.5:1).
+- Màu dùng token CSS variable ngữ nghĩa trong `src/theme/` và ánh xạ qua `tailwind.config.js`; giá trị động cho icon/placeholder lấy từ `useTheme`.
+- Component chỉ dùng token, không dùng `dark:` hay màu hex. Không thêm màu palette trực tiếp vào className hoặc props component.
+- Theme lưu trong settings: mode `system | light | dark`, style `standard | glass | amoled | pub | paper`, accent `green | blue | orange | pink | violet`, fontScale `normal | large | xlarge`. Style không hỗ trợ mode được thay bằng standard và phải có chú thích trong Cài đặt.
+- Glass dùng backdrop-filter trên nền tảng web hỗ trợ; luôn có nền đặc dự phòng và tôn trọng `prefers-reduced-transparency` / `prefers-reduced-motion`.
+- Font size lấy từ token động để lựa chọn fontScale áp dụng toàn app; mặc định giữ kích thước hiện hành.
 - **Vùng chạm tối thiểu 48×48dp**; khoảng cách giữa 2 nút ≥ 8dp.
 - Hành động chính nằm ở **nửa dưới màn hình** (thumb zone). Header chỉ để hiển thị/quay lại.
 - Font size tối thiểu 16 cho input (tránh iOS tự zoom), số tiền tổng kết ≥ 24 và dùng `tabular-nums` (`fontVariant: ['tabular-nums']`) để cột số thẳng hàng.

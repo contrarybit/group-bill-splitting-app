@@ -313,7 +313,7 @@ Giảm 10%, phí phục vụ 5%, VAT 8%, `before_tax`, làm tròn 1.000 `nearest
 - InfoButton mở HelpSheet dạng bottom sheet với tiêu đề, giải thích ngắn, ví dụ số nhỏ và nút Đóng. Nội dung từng màn nằm ở `src/constants/help.ts`; mọi nhãn UI nằm ở `src/constants/strings.ts`.
 - HelpSheet không chặn luồng chính; mở trợ giúp sẽ ẩn bàn phím, sheet có thể cuộn và nút đóng nằm trong vùng chạm thuận tiện.
 - Mỗi bước bill hiển thị rõ nút Quay lại, dòng hướng dẫn ngay dưới tiêu đề và tiến trình `Bước x/y · tên bước`. CTA chính ghim đáy trong `Screen`, tên CTA nói rõ bước kế tiếp.
-- Onboarding lần đầu gồm 3 thẻ vuốt, có Bỏ qua; trạng thái đã xem lưu trong settings store (version 2, migrate), có thể mở lại từ Cài đặt.
+- Onboarding lần đầu gồm 3 thẻ vuốt, có Bỏ qua; trạng thái đã xem lưu trong settings store (version 3, migrate), có thể mở lại từ Cài đặt.
 
 ### 5.1 Thành viên (`members.tsx`)
 - Ô thêm nhanh ở **đáy màn hình**: gõ tên → Enter = thêm, giữ focus để thêm tiếp.
@@ -389,7 +389,16 @@ Chuyển khoản: Vietcombank • TEST-ACCOUNT • TEST USER (dữ liệu giả)
 
 ### 5.8 Lịch sử & Cài đặt
 - Lịch sử có header với InfoButton; bill đã lưu mở lại bằng SummaryView.
-- Cài đặt có header với InfoButton, một dòng hướng dẫn và nút mở lại onboarding.
+- Cài đặt có header với InfoButton, một dòng hướng dẫn, mục Giao diện và nút mở lại onboarding.
+
+### 5.9 Giao diện & theme
+- Component dùng token CSS variable ngữ nghĩa `bg-app`, `bg-surface`, `bg-surface-raised`, `text-primary`, `text-muted`, `border-line`, `bg-accent`, `text-on-accent`, `success`, `danger`, `warning`; không dùng class `dark:` hoặc màu hex.
+- Settings store version 3 lưu độc lập `mode` (`system | light | dark`), `style` (`standard | glass | amoled | pub | paper`), `accent` (`green | blue | orange | pink | violet`) và `fontScale` (`normal | large | xlarge`). Mặc định `system / standard / green / normal`, tương ứng hành vi theme hiện có.
+- `system` theo color scheme thiết bị và cập nhật khi hệ thống đổi. AMOLED chỉ có biến thể tối, Giấy chỉ có biến thể sáng; nếu kết hợp xung đột thì giữ lựa chọn đã lưu, hiển thị chú thích và dùng palette Chuẩn hợp lệ cho chế độ hiện tại.
+- Glass dùng gradient nền và bề mặt bán trong suốt với `backdrop-filter` cùng `-webkit-backdrop-filter` khi trình duyệt hỗ trợ; nếu không hỗ trợ hoặc bật giảm độ trong suốt thì bề mặt đặc. Nội dung foreground trên kính đạt tương phản tối thiểu 4.5:1; không thêm chuyển động khi bật `prefers-reduced-motion`.
+- Cài đặt cho phép chọn từng trục bằng chip vùng chạm tối thiểu 48dp, mỗi trục có InfoButton, xem trước thẻ bill thay đổi tức thời và đặt lại mặc định. Chọn theme/cỡ chữ không đổi dữ liệu bill hoặc logic tính tiền.
+- Web áp màu theme lên nền tài liệu và `theme-color` trước lần vẽ đầu tiên, sau đó đồng bộ theo store/system; cỡ chữ lấy từ token để áp dụng cho giao diện và input.
+- Test gồm migration từ settings version cũ, provider đổi theo system, khôi phục lựa chọn, xung đột style/mode và script kiểm tra tương phản token.
 
 ## 6. Ngoài phạm vi (v1)
 - Đồng bộ đám mây, tài khoản, đa thiết bị.

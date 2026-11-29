@@ -1,6 +1,7 @@
 import { AlertTriangle } from 'lucide-react-native';
 import { Text, View } from 'react-native';
 import { STRINGS } from '@/constants/strings';
+import { useTheme } from '@/theme/useTheme';
 import { formatVnd } from '@/lib/money/format';
 import type { SplitResult, SplitWarning } from '@/types';
 
@@ -26,6 +27,7 @@ function warningMessage(warning: SplitWarning): string {
 }
 
 export function SummaryWarnings({ result }: { result: SplitResult }) {
+  const theme = useTheme();
   if (result.warnings.length === 0) return null;
 
   return (
@@ -33,12 +35,10 @@ export function SummaryWarnings({ result }: { result: SplitResult }) {
       {result.warnings.map((warning, index) => (
         <View
           key={`${warning.code}-${index}`}
-          className="flex-row items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950"
+          className="flex-row items-start gap-2 rounded-xl border border-warning bg-warning-subtle p-3  "
         >
-          <AlertTriangle color="#D97706" size={20} />
-          <Text className="flex-1 text-base text-amber-900 dark:text-amber-200">
-            {warningMessage(warning)}
-          </Text>
+          <AlertTriangle color={theme.colors.warning} size={20} />
+          <Text className="flex-1 text-base text-warning ">{warningMessage(warning)}</Text>
         </View>
       ))}
     </View>

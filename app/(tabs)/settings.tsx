@@ -5,12 +5,14 @@ import { Chip } from '@/components/ui/Chip';
 import { OnboardingSheet } from '@/components/ui/OnboardingSheet';
 import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
+import { ThemeSettings } from '@/components/settings/ThemeSettings';
 import { STRINGS } from '@/constants/strings';
 import { useHaptics } from '@/hooks/useHaptics';
 import { formatBp } from '@/lib/money/format';
 import { parsePercentToBp } from '@/lib/money/parse';
 import { sortMembers, useMembersStore } from '@/store/members';
 import { useSettingsStore } from '@/store/settings';
+import { useTheme } from '@/theme/useTheme';
 import type { RoundingMode, RoundingUnit } from '@/types';
 
 const ROUNDING_UNITS: readonly RoundingUnit[] = [0, 1000, 5000, 10000];
@@ -21,6 +23,7 @@ function bpToInput(bp: number): string {
 }
 
 export default function SettingsScreen() {
+  const theme = useTheme();
   const [showOnboarding, setShowOnboarding] = useState(false);
   const haptics = useHaptics();
   const members = useMembersStore((s) => s.members);
@@ -78,18 +81,16 @@ export default function SettingsScreen() {
         className="-mx-4 px-4"
       />
 
+      <ThemeSettings />
+
       {/* Default Payer */}
-      <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
-        <Text className="text-base font-semibold text-ink dark:text-ink-dark">
+      <View className="mb-6 rounded-2xl border border-line bg-surface-raised p-4  ">
+        <Text className="text-base font-semibold text-primary ">
           {STRINGS.settings.defaultPayerTitle}
         </Text>
-        <Text className="mb-3 mt-0.5 text-sm text-ink-muted dark:text-ink-dark-muted">
-          {STRINGS.settings.defaultPayerDesc}
-        </Text>
+        <Text className="mb-3 mt-0.5 text-sm text-muted ">{STRINGS.settings.defaultPayerDesc}</Text>
         {sortedMembers.length === 0 ? (
-          <Text className="text-sm text-ink-muted dark:text-ink-dark-muted">
-            {STRINGS.settings.noMembersHint}
-          </Text>
+          <Text className="text-sm text-muted ">{STRINGS.settings.noMembersHint}</Text>
         ) : (
           <ScrollView
             horizontal
@@ -120,12 +121,12 @@ export default function SettingsScreen() {
       </View>
 
       {/* Default Rounding */}
-      <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
-        <Text className="mb-3 text-base font-semibold text-ink dark:text-ink-dark">
+      <View className="mb-6 rounded-2xl border border-line bg-surface-raised p-4  ">
+        <Text className="mb-3 text-base font-semibold text-primary ">
           {STRINGS.settings.roundingTitle}
         </Text>
 
-        <Text className="mb-2 text-sm font-medium text-ink-muted dark:text-ink-dark-muted">
+        <Text className="mb-2 text-sm font-medium text-muted ">
           {STRINGS.settings.roundingUnitLabel}
         </Text>
         <View className="mb-4 flex-row flex-wrap gap-2">
@@ -142,7 +143,7 @@ export default function SettingsScreen() {
           ))}
         </View>
 
-        <Text className="mb-2 text-sm font-medium text-ink-muted dark:text-ink-dark-muted">
+        <Text className="mb-2 text-sm font-medium text-muted ">
           {STRINGS.settings.roundingModeLabel}
         </Text>
         <View className="flex-row flex-wrap gap-2">
@@ -161,15 +162,13 @@ export default function SettingsScreen() {
       </View>
 
       {/* Default VAT & Service */}
-      <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
-        <Text className="mb-3 text-base font-semibold text-ink dark:text-ink-dark">
+      <View className="mb-6 rounded-2xl border border-line bg-surface-raised p-4  ">
+        <Text className="mb-3 text-base font-semibold text-primary ">
           {STRINGS.settings.taxTitle}
         </Text>
 
         <View className="mb-4">
-          <Text className="mb-2 text-sm font-medium text-ink-muted dark:text-ink-dark-muted">
-            {STRINGS.settings.vatLabel}
-          </Text>
+          <Text className="mb-2 text-sm font-medium text-muted ">{STRINGS.settings.vatLabel}</Text>
           <TextInput
             value={vatText}
             onChangeText={(text) => {
@@ -179,20 +178,18 @@ export default function SettingsScreen() {
             onBlur={commitVat}
             onSubmitEditing={commitVat}
             placeholder={STRINGS.settings.percentPlaceholder}
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor={theme.colors.textMuted}
             inputMode="decimal"
             selectTextOnFocus
-            className="min-h-[48px] rounded-xl border border-line bg-surface px-4 text-base text-ink dark:border-line-dark dark:bg-surface-dark dark:text-ink-dark"
+            className="min-h-[48px] rounded-xl border border-line bg-surface px-4 text-base text-primary   "
           />
           {vatError ? (
-            <Text className="mt-1 text-sm text-red-600 dark:text-red-400">
-              {STRINGS.settings.invalidPercent}
-            </Text>
+            <Text className="mt-1 text-sm text-danger ">{STRINGS.settings.invalidPercent}</Text>
           ) : null}
         </View>
 
         <View>
-          <Text className="mb-2 text-sm font-medium text-ink-muted dark:text-ink-dark-muted">
+          <Text className="mb-2 text-sm font-medium text-muted ">
             {STRINGS.settings.serviceLabel}
           </Text>
           <TextInput
@@ -204,27 +201,25 @@ export default function SettingsScreen() {
             onBlur={commitService}
             onSubmitEditing={commitService}
             placeholder={STRINGS.settings.percentPlaceholder}
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor={theme.colors.textMuted}
             inputMode="decimal"
             selectTextOnFocus
-            className="min-h-[48px] rounded-xl border border-line bg-surface px-4 text-base text-ink dark:border-line-dark dark:bg-surface-dark dark:text-ink-dark"
+            className="min-h-[48px] rounded-xl border border-line bg-surface px-4 text-base text-primary   "
           />
           {serviceError ? (
-            <Text className="mt-1 text-sm text-red-600 dark:text-red-400">
-              {STRINGS.settings.invalidPercent}
-            </Text>
+            <Text className="mt-1 text-sm text-danger ">{STRINGS.settings.invalidPercent}</Text>
           ) : null}
         </View>
       </View>
 
       {/* Default All Assignees */}
-      <View className="rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
+      <View className="rounded-2xl border border-line bg-surface-raised p-4  ">
         <View className="flex-row items-center justify-between gap-4">
           <View className="flex-1">
-            <Text className="text-base font-semibold text-ink dark:text-ink-dark">
+            <Text className="text-base font-semibold text-primary ">
               {STRINGS.settings.defaultAllAssigneesLabel}
             </Text>
-            <Text className="mt-0.5 text-sm text-ink-muted dark:text-ink-dark-muted">
+            <Text className="mt-0.5 text-sm text-muted ">
               {STRINGS.settings.defaultAllAssigneesDesc}
             </Text>
           </View>

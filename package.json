@@ -46,10 +46,13 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "prestart": "node ./scripts/sync-theme-bootstrap.cjs",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
+    "preweb": "node ./scripts/sync-theme-bootstrap.cjs",
     "web": "expo start --web",
+    "prebuild:web": "node ./scripts/sync-theme-bootstrap.cjs",
     "build:web": "npx expo export -p web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",

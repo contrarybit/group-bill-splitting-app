@@ -2,6 +2,7 @@ import { Text, TextInput, View } from 'react-native';
 import { Chip } from '@/components/ui/Chip';
 import { MoneyInput } from '@/components/ui/MoneyInput';
 import { STRINGS } from '@/constants/strings';
+import { useTheme } from '@/theme/useTheme';
 import type { BillExtras } from '@/types';
 
 type DiscountType = BillExtras['discount']['type'];
@@ -27,11 +28,11 @@ export function DiscountEditor({
   onAmountTextChange,
   onTimingChange,
 }: DiscountEditorProps) {
+  const theme = useTheme();
+
   return (
-    <View className="gap-3 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
-      <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
-        {STRINGS.bill.discountType}
-      </Text>
+    <View className="gap-3 rounded-2xl border border-line bg-surface-raised p-4  ">
+      <Text className="text-lg font-semibold text-primary ">{STRINGS.bill.discountType}</Text>
       <View className="flex-row flex-wrap gap-2">
         <Chip
           label={STRINGS.bill.discountNone}
@@ -57,7 +58,8 @@ export function DiscountEditor({
           selectTextOnFocus
           accessibilityLabel={STRINGS.bill.customPercent}
           placeholder={STRINGS.bill.customPercent}
-          className="min-h-[52px] rounded-xl border border-line bg-surface px-4 text-base text-ink dark:border-line-dark dark:bg-surface-dark dark:text-ink-dark"
+          placeholderTextColor={theme.colors.textMuted}
+          className="min-h-[52px] rounded-xl border border-line bg-surface px-4 text-base text-primary   "
         />
       ) : null}
       {discount.type === 'amount' ? (
@@ -67,9 +69,7 @@ export function DiscountEditor({
           onChangeText={onAmountTextChange}
         />
       ) : null}
-      <Text className="text-base font-medium text-ink dark:text-ink-dark">
-        {STRINGS.bill.discountTiming}
-      </Text>
+      <Text className="text-base font-medium text-primary ">{STRINGS.bill.discountTiming}</Text>
       <View className="flex-row gap-2">
         <Chip
           label={STRINGS.bill.beforeTax}

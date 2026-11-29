@@ -14,20 +14,20 @@ interface ButtonProps {
 
 const VARIANT_CLASSES: Record<ButtonVariant, { container: string; text: string }> = {
   primary: {
-    container: 'bg-primary dark:bg-primary-dark',
-    text: 'text-white dark:text-ink',
+    container: 'bg-accent',
+    text: 'text-on-accent',
   },
   secondary: {
-    container: 'border border-line bg-card dark:border-line-dark dark:bg-card-dark',
-    text: 'text-ink dark:text-ink-dark',
+    container: 'border border-line bg-surface-raised',
+    text: 'text-primary',
   },
   ghost: {
     container: 'bg-transparent',
-    text: 'text-primary dark:text-primary-dark',
+    text: 'text-accent-text',
   },
   danger: {
-    container: 'bg-red-600 dark:bg-red-500',
-    text: 'text-white',
+    container: 'bg-danger',
+    text: 'text-on-danger',
   },
 };
 

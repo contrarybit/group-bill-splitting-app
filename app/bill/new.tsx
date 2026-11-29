@@ -100,7 +100,7 @@ export default function NewBillScreen() {
     <Screen
       footer={
         <View className="gap-2">
-          {error ? <Text className="text-sm text-red-600 dark:text-red-400">{error}</Text> : null}
+          {error ? <Text className="text-sm text-danger ">{error}</Text> : null}
           <Button
             label={mode === 'equal' ? STRINGS.bill.nextToEqual : STRINGS.bill.nextToItems}
             onPress={continueToBill}
@@ -127,13 +127,11 @@ export default function NewBillScreen() {
         />
       ) : (
         <>
-          <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
-            <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
+          <View className="mb-6 rounded-2xl border border-line bg-surface-raised p-4  ">
+            <Text className="text-lg font-semibold text-primary ">
               {STRINGS.bill.participantTitle}
             </Text>
-            <Text className="mb-3 mt-1 text-base text-ink-muted dark:text-ink-dark-muted">
-              {STRINGS.bill.participantHint}
-            </Text>
+            <Text className="mb-3 mt-1 text-base text-muted ">{STRINGS.bill.participantHint}</Text>
             <Button
               label={STRINGS.bill.chooseFrequent}
               variant="secondary"
@@ -152,8 +150,8 @@ export default function NewBillScreen() {
             </View>
           </View>
 
-          <View className="mb-6 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
-            <Text className="mb-3 text-lg font-semibold text-ink dark:text-ink-dark">
+          <View className="mb-6 rounded-2xl border border-line bg-surface-raised p-4  ">
+            <Text className="mb-3 text-lg font-semibold text-primary ">
               {STRINGS.bill.payerTitle}
             </Text>
             <ScrollView
@@ -179,25 +177,19 @@ export default function NewBillScreen() {
       )}
 
       <View className="mb-4 gap-3">
-        <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
-          {STRINGS.bill.modeTitle}
-        </Text>
+        <Text className="text-lg font-semibold text-primary ">{STRINGS.bill.modeTitle}</Text>
         <Pressable
           accessibilityRole="radio"
           accessibilityState={{ checked: mode === 'equal' }}
           onPress={() => setMode('equal')}
           className={`min-h-[88px] justify-center rounded-2xl border p-4 ${
             mode === 'equal'
-              ? 'border-primary bg-emerald-50 dark:border-primary-dark dark:bg-emerald-950'
-              : 'border-line bg-card dark:border-line-dark dark:bg-card-dark'
+              ? 'border-accent bg-accent-subtle  '
+              : 'border-line bg-surface-raised  '
           }`}
         >
-          <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
-            {STRINGS.bill.modeEqual}
-          </Text>
-          <Text className="mt-1 text-base text-ink-muted dark:text-ink-dark-muted">
-            {STRINGS.bill.modeEqualDescription}
-          </Text>
+          <Text className="text-lg font-semibold text-primary ">{STRINGS.bill.modeEqual}</Text>
+          <Text className="mt-1 text-base text-muted ">{STRINGS.bill.modeEqualDescription}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="radio"
@@ -205,16 +197,12 @@ export default function NewBillScreen() {
           onPress={() => setMode('itemized')}
           className={`min-h-[88px] justify-center rounded-2xl border p-4 ${
             mode === 'itemized'
-              ? 'border-primary bg-emerald-50 dark:border-primary-dark dark:bg-emerald-950'
-              : 'border-line bg-card dark:border-line-dark dark:bg-card-dark'
+              ? 'border-accent bg-accent-subtle  '
+              : 'border-line bg-surface-raised  '
           }`}
         >
-          <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
-            {STRINGS.bill.modeItemized}
-          </Text>
-          <Text className="mt-1 text-base text-ink-muted dark:text-ink-dark-muted">
-            {STRINGS.bill.modeItemizedDescription}
-          </Text>
+          <Text className="text-lg font-semibold text-primary ">{STRINGS.bill.modeItemized}</Text>
+          <Text className="mt-1 text-base text-muted ">{STRINGS.bill.modeItemizedDescription}</Text>
         </Pressable>
         <Button
           label={STRINGS.bill.sampleCta}
@@ -223,9 +211,7 @@ export default function NewBillScreen() {
           disabled={hasDraft}
         />
         {hasDraft ? (
-          <Text className="text-sm text-ink-muted dark:text-ink-dark-muted">
-            {STRINGS.bill.sampleUnavailable}
-          </Text>
+          <Text className="text-sm text-muted ">{STRINGS.bill.sampleUnavailable}</Text>
         ) : null}
       </View>
     </Screen>

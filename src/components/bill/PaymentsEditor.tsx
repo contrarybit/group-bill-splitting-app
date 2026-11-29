@@ -106,9 +106,7 @@ export function PaymentsEditor() {
       footer={
         <View className="gap-2">
           {inputError ? (
-            <Text className="text-sm text-red-600 dark:text-red-400">
-              {STRINGS.bill.inputError}
-            </Text>
+            <Text className="text-sm text-danger ">{STRINGS.bill.inputError}</Text>
           ) : null}
           <SplitPreview />
           <Button label={STRINGS.bill.nextToSummary} onPress={finish} />
@@ -124,7 +122,7 @@ export function PaymentsEditor() {
         helpScreen="payments"
       />
 
-      <View className="gap-3 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark">
+      <View className="gap-3 rounded-2xl border border-line bg-surface-raised p-4  ">
         <View className="flex-row flex-wrap gap-2">
           <Chip
             label={STRINGS.bill.singlePayer}
@@ -138,9 +136,7 @@ export function PaymentsEditor() {
           />
         </View>
 
-        <Text className="text-base font-medium text-ink dark:text-ink-dark">
-          {STRINGS.bill.payerTitle}
-        </Text>
+        <Text className="text-base font-medium text-primary ">{STRINGS.bill.payerTitle}</Text>
         <View className="flex-row flex-wrap gap-2">
           {members.map((member) => (
             <Chip
@@ -167,9 +163,7 @@ export function PaymentsEditor() {
               />
             </View>
           ) : (
-            <Text className="text-sm text-red-600 dark:text-red-400">
-              {STRINGS.bill.primaryPayerRequired}
-            </Text>
+            <Text className="text-sm text-danger ">{STRINGS.bill.primaryPayerRequired}</Text>
           )
         ) : (
           <View className="gap-3">
@@ -181,7 +175,7 @@ export function PaymentsEditor() {
                 onChangeText={(text) => setMemberAmount(member.id, text)}
               />
             ))}
-            <Text className="text-base font-semibold tabular-nums text-ink dark:text-ink-dark">
+            <Text className="text-base font-semibold tabular-nums text-primary ">
               {STRINGS.bill.paymentBalance(formatVnd(result.paymentDifference))}
             </Text>
             <Button

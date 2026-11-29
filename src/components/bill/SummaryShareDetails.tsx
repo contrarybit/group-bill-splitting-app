@@ -4,6 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import { SummaryMoneyLine } from '@/components/bill/SummaryMoneyLine';
 import { STRINGS } from '@/constants/strings';
 import { formatVnd } from '@/lib/money/format';
+import { useTheme } from '@/theme/useTheme';
 import type { PersonShare } from '@/types';
 
 interface SummaryShareDetailsProps {
@@ -13,6 +14,7 @@ interface SummaryShareDetailsProps {
 
 export function SummaryShareDetails({ shares, members }: SummaryShareDetailsProps) {
   const [expanded, setExpanded] = useState(false);
+  const theme = useTheme();
 
   return (
     <View className="gap-3">
@@ -22,18 +24,18 @@ export function SummaryShareDetails({ shares, members }: SummaryShareDetailsProp
         onPress={() => setExpanded((current) => !current)}
         className="min-h-[48px] flex-row items-center justify-between"
       >
-        <Text className="text-xl font-bold text-ink dark:text-ink-dark">
+        <Text className="text-xl font-bold text-primary ">
           {expanded ? STRINGS.summary.collapseDetails : STRINGS.summary.expandDetails}
         </Text>
-        <ChevronDown color="#059669" size={22} />
+        <ChevronDown color={theme.colors.accent} size={22} />
       </Pressable>
       {expanded
         ? shares.map((share) => (
             <View
               key={share.memberId}
-              className="gap-2 rounded-2xl border border-line bg-card p-4 dark:border-line-dark dark:bg-card-dark"
+              className="gap-2 rounded-2xl border border-line bg-surface-raised p-4  "
             >
-              <Text className="text-lg font-semibold text-ink dark:text-ink-dark">
+              <Text className="text-lg font-semibold text-primary ">
                 {members[share.memberId]?.name ?? share.memberId}
               </Text>
               <SummaryMoneyLine label={STRINGS.summary.itemShare} value={formatVnd(share.base)} />

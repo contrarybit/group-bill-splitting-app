@@ -57,14 +57,12 @@ export function OnboardingSheet({ visible, onComplete }: OnboardingSheetProps) {
       onRequestClose={finish}
       statusBarTranslucent
     >
-      <View className="flex-1 justify-end bg-black/50">
+      <View className="flex-1 justify-end bg-overlay">
         <View
           style={{ maxHeight: '92%', paddingBottom: Math.max(insets.bottom, 12) }}
-          className="rounded-t-3xl border border-line bg-card pt-6 dark:border-line-dark dark:bg-card-dark"
+          className="rounded-t-3xl border border-line bg-surface-raised pt-6  "
         >
-          <Text className="px-5 text-2xl font-bold text-ink dark:text-ink-dark">
-            {STRINGS.onboarding.title}
-          </Text>
+          <Text className="px-5 text-2xl font-bold text-primary ">{STRINGS.onboarding.title}</Text>
           <ScrollView
             ref={scrollRef}
             testID="onboarding-pages"
@@ -80,13 +78,9 @@ export function OnboardingSheet({ visible, onComplete }: OnboardingSheetProps) {
                 style={{ width }}
                 className="min-h-56 justify-center px-6 py-8"
               >
-                <View className="mb-5 h-2 w-14 rounded-full bg-primary dark:bg-primary-dark" />
-                <Text className="text-xl font-semibold text-ink dark:text-ink-dark">
-                  {card.title}
-                </Text>
-                <Text className="mt-3 text-base leading-6 text-ink-muted dark:text-ink-dark-muted">
-                  {card.body}
-                </Text>
+                <View className="mb-5 h-2 w-14 rounded-full bg-accent " />
+                <Text className="text-xl font-semibold text-primary ">{card.title}</Text>
+                <Text className="mt-3 text-base leading-6 text-muted ">{card.body}</Text>
               </View>
             ))}
           </ScrollView>
@@ -100,14 +94,12 @@ export function OnboardingSheet({ visible, onComplete }: OnboardingSheetProps) {
                 className="h-12 w-12 items-center justify-center"
               >
                 <View
-                  className={`h-2 w-2 rounded-full ${
-                    page === index ? 'bg-primary dark:bg-primary-dark' : 'bg-line dark:bg-line-dark'
-                  }`}
+                  className={`h-2 w-2 rounded-full ${page === index ? 'bg-accent ' : 'bg-line '}`}
                 />
               </Pressable>
             ))}
           </View>
-          <View className="gap-2 border-t border-line px-5 pt-3 dark:border-line-dark">
+          <View className="gap-2 border-t border-line px-5 pt-3 ">
             <Button
               label={
                 page === cards.length - 1 ? STRINGS.onboarding.finish : STRINGS.onboarding.next

@@ -62,11 +62,9 @@ export default function EqualBillScreen() {
         onKey={(key) => onAmountChange(key === 'k' ? `${amountText}k` : `${amountText}${key}`)}
         onDelete={() => onAmountChange(amountText.slice(0, -1))}
       />
-      <View className="rounded-2xl bg-emerald-50 p-4 dark:bg-emerald-950">
-        <Text className="text-sm font-medium text-ink-muted dark:text-ink-dark-muted">
-          {STRINGS.bill.perPerson}
-        </Text>
-        <Text className="mt-1 text-2xl font-bold tabular-nums text-primary dark:text-primary-dark">
+      <View className="rounded-2xl bg-accent-subtle p-4 ">
+        <Text className="text-sm font-medium text-muted ">{STRINGS.bill.perPerson}</Text>
+        <Text className="mt-1 text-2xl font-bold tabular-nums text-accent-text ">
           {formatVnd(result.shares[0]?.raw ?? 0)}
         </Text>
       </View>

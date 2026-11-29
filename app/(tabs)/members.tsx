@@ -1,7 +1,7 @@
 import { Plus, Star, Trash2, Users } from 'lucide-react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { type ComponentRef, memo, useCallback, useMemo, useRef, useState } from 'react';
-import { FlatList, Platform, Pressable, Text, TextInput, View, useColorScheme } from 'react-native';
+import { FlatList, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { EditMemberSheet } from '@/components/members/EditMemberSheet';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Screen } from '@/components/ui/Screen';
@@ -11,11 +11,11 @@ import { STRINGS } from '@/constants/strings';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useUndo } from '@/hooks/useUndo';
 import { sortMembers, useMembersStore } from '@/store/members';
+import { useTheme } from '@/theme/useTheme';
 import type { BankAccount, Member } from '@/types';
 
 interface MemberRowProps {
   member: Member;
-  isDark: boolean;
   onToggleFrequent: (id: string) => void;
   onEdit: (member: Member) => void;
   onDelete: (id: string) => void;
@@ -23,23 +23,26 @@ interface MemberRowProps {
 
 const MemberRow = memo(function MemberRow({
   member,
-  isDark,
   onToggleFrequent,
   onEdit,
   onDelete,
 }: MemberRowProps) {
-  const starColor = member.isFrequent ? '#F59E0B' : isDark ? '#64748B' : '#94A3B8';
-  const trashColor = isDark ? '#F87171' : '#DC2626';
+  const theme = useTheme();
+  const starColor = member.isFrequent ? theme.colors.warning : theme.colors.textMuted;
 
   return (
-    <View className="mb-2 flex-row items-center rounded-2xl border border-line bg-card px-2 py-1 dark:border-line-dark dark:bg-card-dark">
+    <View className="mb-2 flex-row items-center rounded-2xl border border-line bg-surface-raised px-2 py-1  ">
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={STRINGS.members.frequentLabel}
         onPress={() => onToggleFrequent(member.id)}
         className="h-12 w-12 items-center justify-center rounded-xl active:opacity-70"
       >
-        <Star color={starColor} fill={member.isFrequent ? '#F59E0B' : 'transparent'} size={20} />
+        <Star
+          color={starColor}
+          fill={member.isFrequent ? theme.colors.warning : 'transparent'}
+          size={20}
+        />
       </Pressable>
 
       <Pressable
@@ -47,8 +50,8 @@ const MemberRow = memo(function MemberRow({
         onPress={() => onEdit(member)}
         className="min-h-[48px] flex-1 justify-center px-2 py-2 active:opacity-70"
       >
-        <Text className="text-base font-semibold text-ink dark:text-ink-dark">{member.name}</Text>
-        <Text className="text-sm text-ink-muted dark:text-ink-dark-muted">
+        <Text className="text-base font-semibold text-primary ">{member.name}</Text>
+        <Text className="text-sm text-muted ">
           {member.bank
             ? `${member.bank.bankName} • ${member.bank.accountNumber}`
             : STRINGS.members.noBankYet}
@@ -61,14 +64,14 @@ const MemberRow = memo(function MemberRow({
         onPress={() => onDelete(member.id)}
         className="h-12 w-12 items-center justify-center rounded-xl active:opacity-70"
       >
-        <Trash2 color={trashColor} size={18} />
+        <Trash2 color={theme.colors.danger} size={18} />
       </Pressable>
     </View>
   );
 });
 
 export default function MembersScreen() {
-  const isDark = useColorScheme() === 'dark';
+  const theme = useTheme();
   const members = useMembersStore((s) => s.members);
   const addMember = useMembersStore((s) => s.addMember);
   const updateMember = useMembersStore((s) => s.updateMember);
@@ -155,20 +158,20 @@ export default function MembersScreen() {
               onChangeText={setQuickName}
               onSubmitEditing={handleQuickAdd}
               placeholder={STRINGS.members.quickAddPlaceholder}
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor={theme.colors.textMuted}
               autoCapitalize="words"
               autoCorrect={false}
               returnKeyType="done"
               blurOnSubmit={false}
-              className="min-h-[48px] flex-1 rounded-xl border border-line bg-surface px-4 text-base text-ink dark:border-line-dark dark:bg-surface-dark dark:text-ink-dark"
+              className="min-h-[48px] flex-1 rounded-xl border border-line bg-surface px-4 text-base text-primary   "
             />
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={STRINGS.common.add}
               onPress={handleQuickAdd}
-              className="h-12 w-12 items-center justify-center rounded-xl bg-primary active:opacity-80 dark:bg-primary-dark"
+              className="h-12 w-12 items-center justify-center rounded-xl bg-accent active:opacity-80 "
             >
-              <Plus color={isDark ? '#0F172A' : '#FFFFFF'} size={22} />
+              <Plus color={theme.colors.onAccent} size={22} />
             </Pressable>
           </View>
         </View>
@@ -190,7 +193,6 @@ export default function MembersScreen() {
         renderItem={({ item }) => (
           <MemberRow
             member={item}
-            isDark={isDark}
             onToggleFrequent={handleToggleFrequent}
             onEdit={setEditingMember}
             onDelete={handleDelete}
@@ -199,7 +201,7 @@ export default function MembersScreen() {
         ListEmptyComponent={
           <View className="flex-1 justify-center">
             <EmptyState
-              icon={<Users color={isDark ? '#94A3B8' : '#64748B'} size={28} />}
+              icon={<Users color={theme.colors.textMuted} size={28} />}
               title={STRINGS.members.emptyTitle}
               description={STRINGS.members.emptyDesc}
             />

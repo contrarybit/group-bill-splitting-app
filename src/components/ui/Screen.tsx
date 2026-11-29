@@ -29,10 +29,7 @@ export function Screen({
   const footerBottomPadding = Math.max(insets.bottom, 12);
 
   return (
-    <SafeAreaView
-      edges={edges}
-      className={`flex-1 bg-surface dark:bg-surface-dark ${className ?? ''}`}
-    >
+    <SafeAreaView edges={edges} className={`flex-1 bg-app ${className ?? ''}`}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior="padding"
@@ -57,7 +54,7 @@ export function Screen({
             testID="screen-footer"
             nativeID="screen-footer"
             style={{ paddingBottom: footerBottomPadding }}
-            className="border-t border-line bg-card px-4 pt-3 dark:border-line-dark dark:bg-card-dark"
+            className="border-t border-line bg-surface-raised px-4 pt-3  "
           >
             {footer}
           </View>

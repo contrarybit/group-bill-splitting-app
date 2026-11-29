@@ -13,10 +13,8 @@ export function ScreenHeader({ title, hint, helpScreen, className }: ScreenHeade
   return (
     <View className={`mb-5 flex-row items-start gap-3 ${className ?? ''}`}>
       <View className="flex-1">
-        <Text className="text-2xl font-bold text-ink dark:text-ink-dark">{title}</Text>
-        <Text className="mt-1 text-sm leading-5 text-ink-muted dark:text-ink-dark-muted">
-          {hint}
-        </Text>
+        <Text className="text-2xl font-bold text-primary ">{title}</Text>
+        <Text className="mt-1 text-sm leading-5 text-muted ">{hint}</Text>
       </View>
       <InfoButton screen={helpScreen} />
     </View>
