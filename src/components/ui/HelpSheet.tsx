@@ -3,6 +3,7 @@ import { KeyboardAvoidingView, Modal, Pressable, ScrollView, Text, View } from '
 import { STRINGS } from '@/constants/strings';
 import type { HelpContent } from '@/constants/help';
 import { Button } from './Button';
+import { GlassSurface } from './GlassSurface';
 
 interface HelpSheetProps {
   visible: boolean;
@@ -29,9 +30,10 @@ export function HelpSheet({ visible, content, onClose }: HelpSheetProps) {
           className="absolute inset-0 bg-overlay"
         />
         <KeyboardAvoidingView behavior="padding">
-          <View
+          <GlassSurface
+            variant="heavy"
             accessibilityViewIsModal
-            className="rounded-t-3xl border border-line bg-surface-raised px-5 pt-5  "
+            className="rounded-t-3xl border border-line px-5 pt-5"
             style={{ maxHeight: '90%', paddingBottom: Math.max(insets.bottom, 16) }}
           >
             <View className="mb-4 h-1.5 w-10 self-center rounded-full bg-line " />
@@ -43,7 +45,7 @@ export function HelpSheet({ visible, content, onClose }: HelpSheetProps) {
               </View>
             </ScrollView>
             <Button label={STRINGS.help.close} onPress={onClose} className="mt-5" />
-          </View>
+          </GlassSurface>
         </KeyboardAvoidingView>
       </View>
     </Modal>

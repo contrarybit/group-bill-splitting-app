@@ -10,6 +10,7 @@ import { useSettingsStore } from '@/store/settings';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { InfoButton } from '@/components/ui/InfoButton';
+import { GlassBackgroundSettings } from './GlassBackgroundSettings';
 
 type ThemeOption<T extends string> = { value: T; label: string };
 
@@ -115,6 +116,7 @@ export function ThemeSettings() {
         selected={preferences.fontScale}
         onSelect={(fontScale) => select({ fontScale })}
       />
+      {theme.effectiveStyle === 'glass' ? <GlassBackgroundSettings /> : null}
       {theme.hasStyleConflict ? (
         <Text className="mb-3 text-sm text-warning">
           {STRINGS.settings.theme.conflictNote(
@@ -123,22 +125,32 @@ export function ThemeSettings() {
           )}
         </Text>
       ) : null}
-      <View className="mb-3 rounded-2xl border border-line bg-surface-raised p-4">
-        <Text className="text-base font-semibold text-primary">
-          {STRINGS.settings.theme.previewTitle}
-        </Text>
-        <Text className="mt-1 text-sm text-muted">{STRINGS.settings.theme.previewDetail}</Text>
-        <Text className="mt-3 text-2xl font-bold tabular-nums text-accent">
-          {STRINGS.settings.theme.previewAmount}
-        </Text>
-      </View>
-      <Text className="mb-3 text-sm text-muted">{STRINGS.settings.theme.previewCaption}</Text>
+      {theme.effectiveStyle === 'glass' ? null : (
+        <>
+          <View className="mb-3 rounded-2xl border border-line bg-surface-raised p-4">
+            <Text className="text-base font-semibold text-primary">
+              {STRINGS.settings.theme.previewTitle}
+            </Text>
+            <Text className="mt-1 text-sm text-muted">{STRINGS.settings.theme.previewDetail}</Text>
+            <Text className="mt-3 text-2xl font-bold tabular-nums text-accent">
+              {STRINGS.settings.theme.previewAmount}
+            </Text>
+          </View>
+          <Text className="mb-3 text-sm text-muted">{STRINGS.settings.theme.previewCaption}</Text>
+        </>
+      )}
       <Button
         label={STRINGS.settings.theme.reset}
         variant="secondary"
         onPress={() => {
           haptics.light();
-          setTheme(DEFAULT_THEME_PREFERENCES);
+          setTheme({
+            ...DEFAULT_THEME_PREFERENCES,
+            glass: {
+              ...DEFAULT_THEME_PREFERENCES.glass,
+              userImageId: preferences.glass.userImageId,
+            },
+          });
         }}
       />
     </View>

@@ -1,7 +1,7 @@
 import { Tabs } from 'expo-router';
 import { History, Home, Settings, Users } from 'lucide-react-native';
-import { View } from 'react-native';
 import { STRINGS } from '@/constants/strings';
+import { GlassSurface } from '@/components/ui/GlassSurface';
 import { useTheme } from '@/theme/useTheme';
 
 export default function TabsLayout() {
@@ -14,7 +14,12 @@ export default function TabsLayout() {
         tabBarActiveTintColor: theme.colors.accent,
         tabBarInactiveTintColor: theme.colors.textMuted,
         tabBarBackground: () => (
-          <View nativeID="theme-tab-background" className="absolute inset-0 bg-surface-raised" />
+          <GlassSurface
+            variant="heavy"
+            nativeID="theme-tab-background"
+            className="absolute inset-0 border-t border-line"
+            radius={0}
+          />
         ),
         tabBarStyle: {
           backgroundColor: 'transparent',

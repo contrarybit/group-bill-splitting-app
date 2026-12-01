@@ -10,6 +10,7 @@ import { SummaryWarnings } from '@/components/bill/SummaryWarnings';
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { Snackbar } from '@/components/ui/Snackbar';
+import { GlassSurface } from '@/components/ui/GlassSurface';
 import { BillStepHeader } from '@/components/bill/BillStepHeader';
 import { STRINGS } from '@/constants/strings';
 import type { HelpScreen } from '@/constants/help';
@@ -194,7 +195,7 @@ export function SummaryView({
         <Text className="text-base text-muted ">{bill.title}</Text>
       </View>
 
-      <View className="gap-3 rounded-2xl border border-line bg-surface-raised p-4  ">
+      <GlassSurface className="gap-3 rounded-2xl border border-line p-4">
         <SummaryMoneyLine
           label={STRINGS.summary.totalBill}
           value={formatVnd(result.total)}
@@ -209,7 +210,7 @@ export function SummaryView({
           value={formatVnd(result.payerNetCost)}
           prominent
         />
-      </View>
+      </GlassSurface>
 
       <SummaryVarianceCard result={result} recipientName={varianceRecipientName} />
       <SummaryWarnings result={result} />

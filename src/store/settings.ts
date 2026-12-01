@@ -3,17 +3,21 @@ import { persist } from 'zustand/middleware';
 import { DEFAULT_ROUNDING, DEFAULT_SERVICE_BP, DEFAULT_VAT_BP } from '@/constants/defaults';
 import {
   DEFAULT_THEME_PREFERENCES,
+  DEFAULT_GLASS_PREFERENCES,
   type FontScale,
+  type GlassPreferences,
   type ThemeMode,
   type ThemePreferences,
+  type ThemePreferencesUpdate,
   type ThemeStyle,
 } from '@/theme/themes';
+import { normalizeGlassBackgroundId, type GlassBlurLevel } from '@/theme/backgrounds';
 import type { ThemeAccent } from '@/theme/accents';
 import type { Bp, RoundingConfig, RoundingMode, RoundingUnit } from '@/types';
 import { createSafeJSONStorage } from './storage';
 
 export const SETTINGS_STORAGE_KEY = '@chiabill/settings';
-export const SETTINGS_STORAGE_VERSION = 3;
+export const SETTINGS_STORAGE_VERSION = 5;
 
 export interface PersistedSettingsData {
   defaultPayerId?: string;
@@ -34,7 +38,7 @@ interface SettingsState extends PersistedSettingsData {
   setDefaultServiceBp: (bp: Bp) => void;
   setDefaultAllAssignees: (enabled: boolean) => void;
   setHasSeenOnboarding: (seen: boolean) => void;
-  setTheme: (theme: Partial<ThemePreferences>) => void;
+  setTheme: (theme: ThemePreferencesUpdate) => void;
 }
 
 const VALID_UNITS = new Set<RoundingUnit>([0, 1000, 5000, 10000]);
@@ -43,6 +47,7 @@ const VALID_THEME_MODES = new Set<ThemeMode>(['system', 'light', 'dark']);
 const VALID_THEME_STYLES = new Set<ThemeStyle>(['standard', 'glass', 'amoled', 'pub', 'paper']);
 const VALID_THEME_ACCENTS = new Set<ThemeAccent>(['green', 'blue', 'orange', 'pink', 'violet']);
 const VALID_FONT_SCALES = new Set<FontScale>(['normal', 'large', 'xlarge']);
+const VALID_GLASS_BLUR_LEVELS = new Set<GlassBlurLevel>(['clear', 'balanced', 'dense']);
 
 function isRecord(val: unknown): val is Record<string, unknown> {
   return typeof val === 'object' && val !== null;
@@ -80,6 +85,59 @@ export function validateSettingsState(raw: unknown): PersistedSettingsData {
   }
 
   const rawTheme = isRecord(raw.theme) ? raw.theme : {};
+  const rawGlass = isRecord(rawTheme.glass) ? rawTheme.glass : {};
+  const userImageId =
+    typeof rawGlass.userImageId === 'string' && /^[a-z0-9-]+$/i.test(rawGlass.userImageId)
+      ? rawGlass.userImageId
+      : null;
+  const imageScrim =
+    typeof rawGlass.imageScrim === 'number' &&
+    Number.isInteger(rawGlass.imageScrim) &&
+    rawGlass.imageScrim >= 20 &&
+    rawGlass.imageScrim <= 95
+      ? rawGlass.imageScrim
+      : DEFAULT_GLASS_PREFERENCES.imageScrim;
+  const useBackgroundScrimDefaults =
+    typeof rawGlass.useBackgroundScrimDefaults === 'boolean'
+      ? rawGlass.useBackgroundScrimDefaults
+      : imageScrim === DEFAULT_GLASS_PREFERENCES.imageScrim;
+  const legacyBlurIntensity =
+    typeof rawGlass.blurIntensity === 'number' &&
+    Number.isFinite(rawGlass.blurIntensity) &&
+    rawGlass.blurIntensity >= 0 &&
+    rawGlass.blurIntensity <= 100
+      ? rawGlass.blurIntensity
+      : null;
+  const blurLevel = VALID_GLASS_BLUR_LEVELS.has(rawGlass.blurLevel as GlassBlurLevel)
+    ? (rawGlass.blurLevel as GlassBlurLevel)
+    : legacyBlurIntensity === null
+      ? DEFAULT_GLASS_PREFERENCES.blurLevel
+      : legacyBlurIntensity <= 45
+        ? 'clear'
+        : legacyBlurIntensity <= 75
+          ? 'balanced'
+          : 'dense';
+  const reduceEffects =
+    typeof rawGlass.reduceEffects === 'boolean'
+      ? rawGlass.reduceEffects
+      : DEFAULT_GLASS_PREFERENCES.reduceEffects;
+  const imageBrightness =
+    typeof rawGlass.imageBrightness === 'number' &&
+    Number.isFinite(rawGlass.imageBrightness) &&
+    rawGlass.imageBrightness >= 0 &&
+    rawGlass.imageBrightness <= 1
+      ? rawGlass.imageBrightness
+      : DEFAULT_GLASS_PREFERENCES.imageBrightness;
+  const background = normalizeGlassBackgroundId(rawGlass.background);
+  const glass: GlassPreferences = {
+    background: background === 'user' && !userImageId ? 'aurora' : background,
+    imageScrim,
+    useBackgroundScrimDefaults,
+    blurLevel,
+    reduceEffects,
+    userImageId,
+    imageBrightness,
+  };
 
   return {
     defaultPayerId: typeof raw.defaultPayerId === 'string' ? raw.defaultPayerId : undefined,
@@ -102,6 +160,7 @@ export function validateSettingsState(raw: unknown): PersistedSettingsData {
       fontScale: VALID_FONT_SCALES.has(rawTheme.fontScale as FontScale)
         ? (rawTheme.fontScale as FontScale)
         : DEFAULT_THEME_PREFERENCES.fontScale,
+      glass,
     },
   };
 }
@@ -130,7 +189,11 @@ export const useSettingsStore = create<SettingsState>()(
       setHasSeenOnboarding: (hasSeenOnboarding) => set({ hasSeenOnboarding }),
       setTheme: (theme) =>
         set((state) => ({
-          theme: { ...state.theme, ...theme },
+          theme: {
+            ...state.theme,
+            ...theme,
+            glass: theme.glass ? { ...state.theme.glass, ...theme.glass } : state.theme.glass,
+          },
         })),
     }),
     {

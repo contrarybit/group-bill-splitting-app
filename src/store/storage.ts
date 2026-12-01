@@ -11,6 +11,10 @@ function notifyStorageError(err: unknown): void {
   errorListener?.(err);
 }
 
+export function reportStorageError(err: unknown): void {
+  notifyStorageError(err);
+}
+
 /**
  * AsyncStorage adapter wrapped in try/catch so storage failures never crash the app.
  */

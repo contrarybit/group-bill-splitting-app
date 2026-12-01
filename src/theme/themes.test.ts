@@ -1,4 +1,5 @@
 import { DEFAULT_THEME_PREFERENCES, resolveTheme } from './themes';
+import { GLASS_BLUR_LEVELS, normalizeGlassBackgroundId } from './backgrounds';
 
 describe('resolveTheme', () => {
   it('follows system color changes when mode is system', () => {
@@ -37,5 +38,32 @@ describe('resolveTheme', () => {
     expect(normal.variables['--font-size-base']).toBe('16px');
     expect(large.variables['--font-size-base']).toBe('18px');
     expect(large.variables['--line-height-base']).toBe('27px');
+  });
+
+  it('resolves all glass blur presets to the requested web and native intensities', () => {
+    expect(GLASS_BLUR_LEVELS.clear).toEqual({ webBlurPixels: 12, nativeIntensity: 30 });
+    expect(GLASS_BLUR_LEVELS.balanced).toEqual({ webBlurPixels: 24, nativeIntensity: 60 });
+    expect(GLASS_BLUR_LEVELS.dense).toEqual({ webBlurPixels: 40, nativeIntensity: 90 });
+
+    for (const [level, pixels] of [
+      ['clear', 12],
+      ['balanced', 24],
+      ['dense', 40],
+    ] as const) {
+      const theme = resolveTheme(
+        {
+          ...DEFAULT_THEME_PREFERENCES,
+          style: 'glass',
+          glass: { ...DEFAULT_THEME_PREFERENCES.glass, blurLevel: level },
+        },
+        'light',
+      );
+      expect(theme.variables['--glass-blur']).toBe(`${pixels}px`);
+    }
+  });
+
+  it('migrates formerly bundled artwork backgrounds to their gradient presets', () => {
+    expect(normalizeGlassBackgroundId('artOcean')).toBe('ocean');
+    expect(normalizeGlassBackgroundId('invalid')).toBe('aurora');
   });
 });

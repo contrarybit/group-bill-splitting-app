@@ -393,12 +393,14 @@ Chuyển khoản: Vietcombank • TEST-ACCOUNT • TEST USER (dữ liệu giả)
 
 ### 5.9 Giao diện & theme
 - Component dùng token CSS variable ngữ nghĩa `bg-app`, `bg-surface`, `bg-surface-raised`, `text-primary`, `text-muted`, `border-line`, `bg-accent`, `text-on-accent`, `success`, `danger`, `warning`; không dùng class `dark:` hoặc màu hex.
-- Settings store version 3 lưu độc lập `mode` (`system | light | dark`), `style` (`standard | glass | amoled | pub | paper`), `accent` (`green | blue | orange | pink | violet`) và `fontScale` (`normal | large | xlarge`). Mặc định `system / standard / green / normal`, tương ứng hành vi theme hiện có.
+- Settings store version 5 lưu độc lập `mode` (`system | light | dark`), `style` (`standard | glass | amoled | pub | paper`), `accent` (`green | blue | orange | pink | violet`), `fontScale` (`normal | large | xlarge`) và các lựa chọn nền kính. Mặc định theme vẫn `system / standard / green / normal`; migration giữ ảnh người dùng, ánh xạ artwork cũ về gradient gần nhất và thêm mặc định cho tuỳ chọn mới.
 - `system` theo color scheme thiết bị và cập nhật khi hệ thống đổi. AMOLED chỉ có biến thể tối, Giấy chỉ có biến thể sáng; nếu kết hợp xung đột thì giữ lựa chọn đã lưu, hiển thị chú thích và dùng palette Chuẩn hợp lệ cho chế độ hiện tại.
-- Glass dùng gradient nền và bề mặt bán trong suốt với `backdrop-filter` cùng `-webkit-backdrop-filter` khi trình duyệt hỗ trợ; nếu không hỗ trợ hoặc bật giảm độ trong suốt thì bề mặt đặc. Nội dung foreground trên kính đạt tương phản tối thiểu 4.5:1; không thêm chuyển động khi bật `prefers-reduced-motion`.
+- Glass giữ bốn preset gradient và chỉ đăng ký artwork có quyền phân phối lại, được khai báo trong manifest cùng dòng tương ứng ở `assets/backgrounds/LICENSE.md`. Ảnh người dùng được thu nhỏ cạnh dài tối đa 1280px, lưu cục bộ trong Expo FileSystem native hoặc IndexedDB web; tải lười, cache và có thể thay/xoá. Không tải ảnh hay dữ liệu qua mạng.
+- Bề mặt kính ngắn (tab, header, footer CTA, HelpSheet/onboarding, thẻ xem trước và thẻ tổng tiền) dùng CSS `backdrop-filter` + `-webkit-backdrop-filter` web, `expo-blur` native. Ba mức tương ứng web 12/24/40px và native intensity 30/60/90; không blur từng hàng danh sách. Trình duyệt không hỗ trợ blur, Android dưới API 31, giảm hiệu ứng hoặc reduced-transparency sẽ dùng nền đục.
+- Cài đặt kính có lưới thumbnail, mức tối ảnh, ba mức blur, công tắc giảm hiệu ứng, bill preview, mục ghi công sinh từ manifest và đặt lại. `prefers-reduced-transparency` tự tắt blur; scrim thích ứng với độ sáng nền. Token chữ/số tiền/nút chính được kiểm tra tương phản WCAG ≥ 4.5:1 kể cả nền đen/trắng. Các thay đổi không chạm dữ liệu bill hoặc logic tính tiền.
 - Cài đặt cho phép chọn từng trục bằng chip vùng chạm tối thiểu 48dp, mỗi trục có InfoButton, xem trước thẻ bill thay đổi tức thời và đặt lại mặc định. Chọn theme/cỡ chữ không đổi dữ liệu bill hoặc logic tính tiền.
 - Web áp màu theme lên nền tài liệu và `theme-color` trước lần vẽ đầu tiên, sau đó đồng bộ theo store/system; cỡ chữ lấy từ token để áp dụng cho giao diện và input.
-- Test gồm migration từ settings version cũ, provider đổi theo system, khôi phục lựa chọn, xung đột style/mode và script kiểm tra tương phản token.
+- Test gồm migration/khôi phục cài đặt kính, provider đổi theo system, xung đột style/mode, tương phản token trên nền sáng/tối và đảm bảo mọi ảnh trong manifest có dòng LICENSE.
 
 ## 6. Ngoài phạm vi (v1)
 - Đồng bộ đám mây, tài khoản, đa thiết bị.

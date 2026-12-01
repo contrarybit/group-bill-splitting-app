@@ -9,7 +9,7 @@ const publicIndex = path.join(projectRoot, 'public', 'index.html');
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'chia-theme-bootstrap-'));
 
 try {
-  for (const file of ['accents.ts', 'themes.ts', 'webBootstrap.ts']) {
+  for (const file of ['accents.ts', 'backgrounds.ts', 'themes.ts', 'webBootstrap.ts']) {
     const sourcePath = path.join(themeSource, file);
     const source = fs.readFileSync(sourcePath, 'utf8');
     const output = ts.transpileModule(source, {

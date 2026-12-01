@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Screen } from './Screen';
 
@@ -26,7 +26,9 @@ describe('Screen footer inset', () => {
     );
 
     const footer = getByTestId('screen-footer');
-    expect(footer.props.style).toEqual(expect.objectContaining({ paddingBottom: 34 }));
+    expect(StyleSheet.flatten(footer.props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 34 }),
+    );
   });
 
   it('falls back to 12 when insets.bottom is 0 (e.g. iPhone SE / 3-button nav)', async () => {
@@ -38,6 +40,8 @@ describe('Screen footer inset', () => {
     );
 
     const footer = getByTestId('screen-footer');
-    expect(footer.props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
+    expect(StyleSheet.flatten(footer.props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 }),
+    );
   });
 });

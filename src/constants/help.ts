@@ -11,7 +11,8 @@ export type HelpScreen =
   | 'themeMode'
   | 'themeStyle'
   | 'themeAccent'
-  | 'fontScale';
+  | 'fontScale'
+  | 'themeGlass';
 
 export interface HelpContent {
   title: string;
@@ -95,5 +96,12 @@ export const HELP_CONTENT: Record<HelpScreen, HelpContent> = {
     title: 'Cỡ chữ',
     description: 'Tăng cỡ chữ để dễ đọc hơn; nội dung và số tiền không thay đổi.',
     example: 'Chọn Rất lớn để tăng chữ trong nút, thẻ và tiêu đề.',
+  },
+  themeGlass: {
+    title: 'Kính mờ / Frosted glass',
+    description:
+      'Chọn nền gradient hoặc ảnh riêng, mức blur và giảm hiệu ứng. Ảnh riêng được thu nhỏ trước khi lưu; scrim tự điều chỉnh để dễ đọc. / Choose a gradient or personal photo, blur level, and reduced effects. Personal photos are resized before saving; the scrim adapts for readability.',
+    example:
+      'Chọn Mờ đậm để tăng blur; bật Giảm hiệu ứng để tắt blur. / Choose Extra frosted for stronger blur; enable Reduce effects to turn blur off.',
   },
 };

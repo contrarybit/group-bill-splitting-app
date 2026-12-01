@@ -1,16 +1,42 @@
 import { ACCENTS, type ThemeAccent } from './accents';
+import { GLASS_BLUR_LEVELS, type GlassBackgroundId, type GlassBlurLevel } from './backgrounds';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 export type ThemeColorScheme = Exclude<ThemeMode, 'system'>;
 export type ThemeStyle = 'standard' | 'glass' | 'amoled' | 'pub' | 'paper';
 export type FontScale = 'normal' | 'large' | 'xlarge';
 
+export interface GlassPreferences {
+  background: GlassBackgroundId;
+  imageScrim: number;
+  useBackgroundScrimDefaults: boolean;
+  blurLevel: GlassBlurLevel;
+  reduceEffects: boolean;
+  userImageId: string | null;
+  imageBrightness: number;
+}
+
+export const DEFAULT_GLASS_PREFERENCES: GlassPreferences = {
+  background: 'aurora',
+  imageScrim: 75,
+  useBackgroundScrimDefaults: true,
+  blurLevel: 'balanced',
+  reduceEffects: false,
+  userImageId: null,
+  imageBrightness: 1,
+};
+
 export interface ThemePreferences {
   mode: ThemeMode;
   style: ThemeStyle;
   accent: ThemeAccent;
   fontScale: FontScale;
+  glass: GlassPreferences;
 }
+
+export type ThemePreferencesUpdate = Omit<Partial<ThemePreferences>, 'glass'> & {
+  glass?: Partial<GlassPreferences>;
+};
 
 interface ThemeBase {
   app: string;
@@ -38,6 +64,7 @@ export interface ThemeColors extends ThemeBase {
   onAccent: string;
   accentSubtle: string;
   glassSurface: string;
+  glassSurfaceHeavy: string;
   glassBorder: string;
   glassGlow: string;
   glassShadow: string;
@@ -50,6 +77,7 @@ export interface ResolvedTheme {
   effectiveStyle: ThemeStyle;
   accent: ThemeAccent;
   fontScale: FontScale;
+  glass: GlassPreferences;
   hasStyleConflict: boolean;
   colors: ThemeColors;
   variables: Record<string, string>;
@@ -60,6 +88,7 @@ export const DEFAULT_THEME_PREFERENCES: ThemePreferences = {
   style: 'standard',
   accent: 'green',
   fontScale: 'normal',
+  glass: { ...DEFAULT_GLASS_PREFERENCES },
 };
 
 const STANDARD_LIGHT: ThemeBase = {
@@ -207,14 +236,43 @@ export function resolveTheme(
   }
 
   const accent = ACCENTS[preferences.accent][colorScheme];
+  const glassSurface = colorScheme === 'dark' ? 'rgba(0, 0, 0, 0.26)' : 'rgba(255, 255, 255, 0.26)';
+  const glassSurfaceHeavy =
+    colorScheme === 'dark' ? 'rgba(0, 0, 0, 0.34)' : 'rgba(255, 255, 255, 0.34)';
   const colors: ThemeColors = {
     ...base,
+    app: effectiveStyle === 'glass' ? 'transparent' : base.app,
+    textMuted:
+      effectiveStyle === 'glass'
+        ? colorScheme === 'dark'
+          ? '#E2E8F0'
+          : '#334155'
+        : base.textMuted,
+    successSubtle:
+      effectiveStyle === 'glass'
+        ? colorScheme === 'dark'
+          ? '#173C2A'
+          : '#E6F4EA'
+        : base.successSubtle,
+    dangerSubtle:
+      effectiveStyle === 'glass'
+        ? colorScheme === 'dark'
+          ? '#4C1D25'
+          : '#FCE8E8'
+        : base.dangerSubtle,
+    warningSubtle:
+      effectiveStyle === 'glass'
+        ? colorScheme === 'dark'
+          ? '#49340D'
+          : '#FFF3D6'
+        : base.warningSubtle,
     accent: accent.accent,
     accentText: accent.accentText,
     onAccent: accent.onAccent,
     accentSubtle: accent.accentSubtle,
-    glassSurface: colorScheme === 'dark' ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.88)',
-    glassBorder: colorScheme === 'dark' ? 'rgba(255, 255, 255, 0.18)' : 'rgba(255, 255, 255, 0.72)',
+    glassSurface,
+    glassSurfaceHeavy,
+    glassBorder: 'rgba(255, 255, 255, 0.25)',
     glassGlow: accent.glassGlow,
     glassShadow: base.glassShadow,
   };
@@ -240,9 +298,12 @@ export function resolveTheme(
     '--color-text-on-danger': colors.textOnDanger,
     '--color-overlay': colors.overlay,
     '--color-glass-surface': colors.glassSurface,
+    '--color-glass-surface-heavy': colors.glassSurfaceHeavy,
     '--color-glass-border': colors.glassBorder,
     '--color-glass-glow': colors.glassGlow,
     '--color-glass-shadow': colors.glassShadow,
+    '--glass-blur': `${GLASS_BLUR_LEVELS[preferences.glass.blurLevel].webBlurPixels}px`,
+    '--glass-saturate': '160%',
     '--font-scale': String(THEME_FONT_SCALE_FACTOR[preferences.fontScale]),
   };
 
@@ -263,6 +324,7 @@ export function resolveTheme(
     effectiveStyle,
     accent: preferences.accent,
     fontScale: preferences.fontScale,
+    glass: preferences.glass,
     hasStyleConflict,
     colors,
     variables,

@@ -13,6 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { STRINGS } from '@/constants/strings';
 import { Button } from './Button';
+import { GlassSurface } from './GlassSurface';
 
 interface OnboardingSheetProps {
   visible: boolean;
@@ -58,9 +59,10 @@ export function OnboardingSheet({ visible, onComplete }: OnboardingSheetProps) {
       statusBarTranslucent
     >
       <View className="flex-1 justify-end bg-overlay">
-        <View
+        <GlassSurface
+          variant="heavy"
           style={{ maxHeight: '92%', paddingBottom: Math.max(insets.bottom, 12) }}
-          className="rounded-t-3xl border border-line bg-surface-raised pt-6  "
+          className="rounded-t-3xl border border-line pt-6"
         >
           <Text className="px-5 text-2xl font-bold text-primary ">{STRINGS.onboarding.title}</Text>
           <ScrollView
@@ -108,7 +110,7 @@ export function OnboardingSheet({ visible, onComplete }: OnboardingSheetProps) {
             />
             <Button label={STRINGS.onboarding.skip} variant="secondary" onPress={finish} />
           </View>
-        </View>
+        </GlassSurface>
       </View>
     </Modal>
   );

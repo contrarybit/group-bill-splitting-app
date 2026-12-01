@@ -85,7 +85,8 @@
 - Màu dùng token CSS variable ngữ nghĩa trong `src/theme/` và ánh xạ qua `tailwind.config.js`; giá trị động cho icon/placeholder lấy từ `useTheme`.
 - Component chỉ dùng token, không dùng `dark:` hay màu hex. Không thêm màu palette trực tiếp vào className hoặc props component.
 - Theme lưu trong settings: mode `system | light | dark`, style `standard | glass | amoled | pub | paper`, accent `green | blue | orange | pink | violet`, fontScale `normal | large | xlarge`. Style không hỗ trợ mode được thay bằng standard và phải có chú thích trong Cài đặt.
-- Glass dùng backdrop-filter trên nền tảng web hỗ trợ; luôn có nền đặc dự phòng và tôn trọng `prefers-reduced-transparency` / `prefers-reduced-motion`.
+- Glass: web dùng `backdrop-filter` + `-webkit-backdrop-filter`; native chỉ dùng `expo-blur` (Expo Go), không dùng SwiftUI hay native module tuỳ biến. Có ba mức blur, nền đặc dự phòng, công tắc giảm hiệu ứng và tự tôn trọng reduced-transparency/motion; chỉ blur bề mặt ngắn như header, footer, sheet và thẻ tổng kết, không blur từng hàng danh sách.
+- Ảnh nền đóng gói chỉ được đăng ký khi giấy phép cho phép phân phối lại; ghi đủ credit trong `assets/backgrounds/LICENSE.md`, ảnh chưa duyệt để trong `_pending/` và không bundle. Ảnh người dùng resize cạnh dài tối đa 1280px trước khi lưu cục bộ (FileSystem native, IndexedDB web). Scrim tự tăng theo độ sáng để giữ tương phản ≥ 4.5:1.
 - Font size lấy từ token động để lựa chọn fontScale áp dụng toàn app; mặc định giữ kích thước hiện hành.
 - **Vùng chạm tối thiểu 48×48dp**; khoảng cách giữa 2 nút ≥ 8dp.
 - Hành động chính nằm ở **nửa dưới màn hình** (thumb zone). Header chỉ để hiển thị/quay lại.

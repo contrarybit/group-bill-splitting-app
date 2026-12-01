@@ -49,6 +49,10 @@ export const THEME_BOOTSTRAP_SCRIPT = `
   const fontScale = ['normal', 'large', 'xlarge'].includes(saved.fontScale)
     ? saved.fontScale
     : 'normal';
+  const reduceEffects =
+    saved.glass &&
+    typeof saved.glass === 'object' &&
+    saved.glass.reduceEffects === true;
   const effectiveStyle =
     (style === 'amoled' && scheme !== 'dark') || (style === 'paper' && scheme !== 'light')
       ? 'standard'
@@ -63,9 +67,13 @@ export const THEME_BOOTSTRAP_SCRIPT = `
     .forEach(([size, pixels]) => root.style.setProperty('--line-height-' + size, (pixels * scale) + 'px'));
   root.dataset.themeStyle = effectiveStyle;
   root.dataset.themeMode = scheme;
+  root.dataset.reducedEffects = String(Boolean(reduceEffects));
   root.style.colorScheme = scheme;
   document.querySelectorAll('meta[name="theme-color"]').forEach((themeColor) => {
-    themeColor.setAttribute('content', selected['--color-app']);
+    themeColor.setAttribute(
+      'content',
+      effectiveStyle === 'glass' ? selected['--color-surface-raised'] : selected['--color-app'],
+    );
   });
 })();
 `;

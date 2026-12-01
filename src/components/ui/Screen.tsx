@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
+import { GlassSurface } from './GlassSurface';
 
 interface ScreenProps {
   children: ReactNode;
@@ -50,14 +51,16 @@ export function Screen({
         )}
 
         {footer ? (
-          <View
+          <GlassSurface
+            variant="heavy"
             testID="screen-footer"
             nativeID="screen-footer"
             style={{ paddingBottom: footerBottomPadding }}
-            className="border-t border-line bg-surface-raised px-4 pt-3  "
+            radius={0}
+            className="border-t border-line px-4 pt-3"
           >
             {footer}
-          </View>
+          </GlassSurface>
         ) : null}
       </KeyboardAvoidingView>
     </SafeAreaView>

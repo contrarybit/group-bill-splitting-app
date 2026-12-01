@@ -5,6 +5,7 @@ import { STRINGS } from '@/constants/strings';
 import { InfoButton } from '@/components/ui/InfoButton';
 import type { HelpScreen } from '@/constants/help';
 import { useTheme } from '@/theme/useTheme';
+import { GlassSurface } from '@/components/ui/GlassSurface';
 
 interface BillStepHeaderProps {
   title: string;
@@ -25,8 +26,8 @@ export function BillStepHeader({
 }: BillStepHeaderProps) {
   const theme = useTheme();
 
-  return (
-    <View className="mb-5 flex-row items-start gap-2">
+  const content = (
+    <>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={STRINGS.bill.back}
@@ -44,6 +45,15 @@ export function BillStepHeader({
         </Text>
       </View>
       <InfoButton screen={helpScreen} />
-    </View>
+    </>
+  );
+  const headerClassName = 'mb-5 flex-row items-start gap-2';
+
+  return theme.effectiveStyle === 'glass' ? (
+    <GlassSurface className={`${headerClassName} rounded-2xl border border-line p-3`}>
+      {content}
+    </GlassSurface>
+  ) : (
+    <View className={headerClassName}>{content}</View>
   );
 }

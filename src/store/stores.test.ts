@@ -1,6 +1,12 @@
 import { toUpperNoAccent } from '@/lib/id';
+import { DEFAULT_THEME_PREFERENCES } from '@/theme/themes';
 import { migrateMembersState, sortMembers, useMembersStore, validateMembersState } from './members';
-import { migrateSettingsState, useSettingsStore, validateSettingsState } from './settings';
+import {
+  migrateSettingsState,
+  SETTINGS_STORAGE_VERSION,
+  useSettingsStore,
+  validateSettingsState,
+} from './settings';
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn(async () => null),
@@ -88,6 +94,7 @@ describe('useSettingsStore', () => {
       style: 'glass',
       accent: 'green',
       fontScale: 'large',
+      glass: DEFAULT_THEME_PREFERENCES.glass,
     });
 
     expect(validateSettingsState('broken')).toEqual({
@@ -97,7 +104,7 @@ describe('useSettingsStore', () => {
       defaultServiceBp: 0,
       defaultAllAssignees: true,
       hasSeenOnboarding: false,
-      theme: { mode: 'system', style: 'standard', accent: 'green', fontScale: 'normal' },
+      theme: DEFAULT_THEME_PREFERENCES,
     });
 
     expect(
@@ -117,7 +124,7 @@ describe('useSettingsStore', () => {
       defaultServiceBp: 500,
       defaultAllAssignees: false,
       hasSeenOnboarding: false,
-      theme: { mode: 'system', style: 'standard', accent: 'green', fontScale: 'normal' },
+      theme: DEFAULT_THEME_PREFERENCES,
     });
 
     expect(
@@ -138,6 +145,74 @@ describe('useSettingsStore', () => {
       defaultVatBp: 800,
       hasSeenOnboarding: true,
       theme: { mode: 'dark', style: 'amoled', accent: 'violet', fontScale: 'xlarge' },
+    });
+
+    expect(SETTINGS_STORAGE_VERSION).toBe(5);
+    useSettingsStore.getState().setTheme({
+      style: 'glass',
+      glass: {
+        background: 'user',
+        userImageId: 'sample-1',
+        imageBrightness: 0.9,
+      },
+    });
+    const persistedSettings = useSettingsStore.persist
+      .getOptions()
+      .partialize?.(useSettingsStore.getState());
+    expect(persistedSettings?.theme.glass).toMatchObject({
+      background: 'user',
+      userImageId: 'sample-1',
+      imageBrightness: 0.9,
+    });
+    expect(validateSettingsState(persistedSettings).theme.glass).toMatchObject({
+      background: 'user',
+      userImageId: 'sample-1',
+      imageBrightness: 0.9,
+    });
+
+    expect(
+      migrateSettingsState(
+        {
+          theme: {
+            mode: 'dark',
+            style: 'glass',
+            accent: 'blue',
+            fontScale: 'large',
+            glass: {
+              background: 'artOcean',
+              imageScrim: 70,
+              blurIntensity: 40,
+              userImageId: 'sample-1',
+              imageBrightness: 0.8,
+            },
+          },
+        },
+        3,
+      ).theme.glass,
+    ).toEqual({
+      background: 'ocean',
+      imageScrim: 70,
+      useBackgroundScrimDefaults: false,
+      blurLevel: 'clear',
+      reduceEffects: false,
+      userImageId: 'sample-1',
+      imageBrightness: 0.8,
+    });
+
+    const updatedGlass = useSettingsStore.getState();
+    updatedGlass.setTheme({
+      glass: { background: 'ocean', blurLevel: 'dense', reduceEffects: true },
+    });
+    expect(useSettingsStore.getState().theme.glass).toMatchObject({
+      background: 'ocean',
+      imageScrim: DEFAULT_THEME_PREFERENCES.glass.imageScrim,
+      blurLevel: 'dense',
+      reduceEffects: true,
+    });
+    expect(validateSettingsState(useSettingsStore.getState()).theme.glass).toMatchObject({
+      background: 'ocean',
+      blurLevel: 'dense',
+      reduceEffects: true,
     });
   });
 });

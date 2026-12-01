@@ -13,7 +13,13 @@ npm ci
 npx expo start --web
 ```
 
-Mở URL được Expo CLI in ra. Trình duyệt web dùng `localStorage` để lưu thành viên, cài đặt, bill nháp và lịch sử trên thiết bị hiện tại.
+Mở URL được Expo CLI in ra. Trình duyệt web dùng `localStorage` để lưu thành viên, cài đặt, bill nháp và lịch sử; ảnh nền kính được lưu riêng trong IndexedDB.
+
+Trong **Cài đặt → Giao diện → Kính**, có thể chọn gradient hoặc ảnh từ thư viện. Ảnh cá nhân được thu nhỏ trước khi lưu; dữ liệu chỉ ở trình duyệt/thiết bị hiện tại. Hiệu ứng kính dùng CSS trên web và `expo-blur` native; khi blur không khả dụng hoặc hệ thống giảm độ trong suốt, app dùng nền đục để giữ độ tương phản.
+
+## Ghi công ảnh nền
+
+Danh sách giấy phép ảnh nền đóng gói nằm trong [assets/backgrounds/LICENSE.md](assets/backgrounds/LICENSE.md). Ảnh cần xem xét được giữ trong `_pending/`, không đưa vào app và có lý do trong [assets/backgrounds/REVIEW.md](assets/backgrounds/REVIEW.md). Hiện chưa có ảnh đóng gói nào được duyệt; các preset gradient vẫn dùng được.
 
 ## Build và xem bản web cục bộ
 

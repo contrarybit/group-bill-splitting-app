@@ -1,5 +1,16 @@
 import { ACCENTS } from './accents';
-import { resolveTheme, type ThemeColorScheme, type ThemeStyle } from './themes';
+import {
+  GLASS_BACKGROUND_LICENSES,
+  getEffectiveScrimOpacity,
+  getImageScrimColor,
+  getMinimumScrimOpacity,
+} from './backgrounds';
+import {
+  DEFAULT_THEME_PREFERENCES,
+  resolveTheme,
+  type ThemeColorScheme,
+  type ThemeStyle,
+} from './themes';
 
 const STYLES: readonly ThemeStyle[] = ['standard', 'glass', 'amoled', 'pub', 'paper'];
 const SCHEMES: readonly ThemeColorScheme[] = ['light', 'dark'];
@@ -52,10 +63,27 @@ describe('theme token contrast', () => {
     for (const style of STYLES) {
       for (const scheme of SCHEMES) {
         for (const accent of Object.keys(ACCENTS) as (keyof typeof ACCENTS)[]) {
-          const theme = resolveTheme({ mode: scheme, style, accent, fontScale: 'normal' }, scheme);
+          const theme = resolveTheme(
+            { ...DEFAULT_THEME_PREFERENCES, mode: scheme, style, accent, fontScale: 'normal' },
+            scheme,
+          );
           const { colors } = theme;
-          const surfaces = [colors.app, colors.surface, colors.surfaceRaised];
-          const glassSurface = composite(colors.glassSurface, colors.app);
+          const surfaces =
+            style === 'glass'
+              ? [
+                  colors.surface,
+                  colors.surfaceRaised,
+                  ...[colors.glassSurface, colors.glassSurfaceHeavy].flatMap((surface) =>
+                    ['#000000', '#FFFFFF'].map((imageColor) => {
+                      const scrimmedImage = composite(
+                        getImageScrimColor(getMinimumScrimOpacity(0), scheme),
+                        imageColor,
+                      );
+                      return composite(surface, scrimmedImage);
+                    }),
+                  ),
+                ]
+              : [colors.app, colors.surface, colors.surfaceRaised];
           const stateSurfaces = [
             composite(colors.successSubtle, colors.surfaceRaised),
             composite(colors.dangerSubtle, colors.surfaceRaised),
@@ -83,8 +111,39 @@ describe('theme token contrast', () => {
           expect(contrast(colors.warning, stateSurfaces[2]!)).toBeGreaterThanOrEqual(4.5);
 
           if (style === 'glass') {
-            expect(contrast(colors.textPrimary, glassSurface)).toBeGreaterThanOrEqual(4.5);
-            expect(contrast(colors.textMuted, glassSurface)).toBeGreaterThanOrEqual(4.5);
+            for (const background of surfaces) {
+              expect(contrast(colors.textPrimary, background)).toBeGreaterThanOrEqual(4.5);
+              expect(contrast(colors.textMuted, background)).toBeGreaterThanOrEqual(4.5);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it('keeps primary text and money amounts readable over every bundled photo', () => {
+    for (const photo of GLASS_BACKGROUND_LICENSES) {
+      for (const scheme of SCHEMES) {
+        const { colors } = resolveTheme(
+          {
+            ...DEFAULT_THEME_PREFERENCES,
+            mode: scheme,
+            style: 'glass',
+          },
+          scheme,
+        );
+        const scrimOpacity = getEffectiveScrimOpacity(
+          photo.defaultScrim[scheme],
+          photo.brightness,
+          photo.defaultScrim[scheme] / 100,
+        );
+        const scrim = getImageScrimColor(scrimOpacity, scheme);
+
+        for (const imagePixel of ['#000000', '#FFFFFF']) {
+          const scrimmedImage = composite(scrim, imagePixel);
+          for (const surface of [colors.glassSurface, colors.glassSurfaceHeavy]) {
+            const textBackground = composite(surface, scrimmedImage);
+            expect(contrast(colors.textPrimary, textBackground)).toBeGreaterThanOrEqual(4.5);
           }
         }
       }

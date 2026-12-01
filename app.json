@@ -27,6 +27,12 @@
     "plugins": [
       "expo-router",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Cho phép Chia Tiền chọn ảnh làm nền. / Allow Chia Tiền to select a background image."
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#059669",
